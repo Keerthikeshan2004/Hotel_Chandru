@@ -1,0 +1,33 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.app_shell_view, name='app_shell'),
+    path('api/health', views.api_health, name='api_health'),
+    path('api/store-status', views.api_store_status, name='api_store_status'),
+    path('api/dishes', views.api_dishes, name='api_dishes'),
+    path('api/dishes/<int:dish_id>/reviews', views.api_dish_reviews, name='api_dish_reviews'),
+    path('api/reviews', views.api_submit_review, name='api_submit_review'),
+    path('api/combos', views.api_combos, name='api_combos'),
+    path('api/auth/me', views.api_auth_me, name='api_auth_me'),
+    path('api/auth/signup', views.api_auth_signup, name='api_auth_signup'),
+    path('api/auth/login', views.api_auth_login, name='api_auth_login'),
+    path('api/auth/claim-owner-pin', views.api_auth_claim_owner_pin, name='api_auth_claim_owner_pin'),
+    path('api/auth/logout', views.api_auth_logout, name='api_auth_logout'),
+    path('api/auth/profile', views.api_auth_profile, name='api_auth_profile'),
+    path('api/orders', views.api_orders, name='api_orders'),
+    path('api/orders/<int:order_id>/cancel', views.api_order_cancel, name='api_order_cancel'),
+    path('api/orders/<int:order_id>', views.api_order_edit, name='api_order_edit'),
+    path('api/admin/store-status', views.api_admin_store_status, name='api_admin_store_status'),
+    path('api/admin/summary', views.api_admin_summary, name='api_admin_summary'),
+    path('api/admin/orders', views.api_admin_orders, name='api_admin_orders'),
+    path('api/admin/orders/<int:order_id>/status', views.api_admin_order_status, name='api_admin_order_status'),
+    path('api/admin/orders/<int:order_id>/payment', views.api_admin_order_payment, name='api_admin_order_payment'),
+    path('api/admin/customers', views.api_admin_customers, name='api_admin_customers'),
+    path('api/admin/customers/<int:customer_id>/reset-pin', views.api_admin_reset_customer_pin, name='api_admin_reset_customer_pin'),
+    path('api/admin/upload-image', views.api_admin_upload_image, name='api_admin_upload_image'),
+    path('api/admin/dishes', views.api_admin_create_dish, name='api_admin_create_dish'),
+    path('api/admin/dishes/<int:dish_id>', views.api_admin_dish_detail, name='api_admin_dish_detail'),
+    path('api/admin/combos', views.api_admin_create_combo, name='api_admin_create_combo'),
+    path('api/admin/combos/<int:combo_id>', views.api_admin_combo_detail, name='api_admin_combo_detail'),
+]

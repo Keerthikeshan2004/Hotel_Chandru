@@ -1,0 +1,896 @@
+{
+  "dishes": [
+    {
+      "name": "Chapathi",
+      "category": "veg",
+      "menu_section": "Chapathi Varieties",
+      "price": 39,
+      "description": "Round, unleavened flatbreads made with whole wheat flour.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chapathi Chicken Mix",
+      "category": "non-veg",
+      "menu_section": "Chapathi Varieties",
+      "price": 236,
+      "description": "A delectable combination of tender chicken and flavorful Chapathi, offering a delightful gastronomic experience.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Veg Chapathi Kothu",
+      "category": "veg",
+      "menu_section": "Chapathi Varieties",
+      "price": 109,
+      "description": "Soft whole-wheat roti, freshly made and served warm, coated in spiced masala.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Egg Chapathi",
+      "category": "non-veg",
+      "menu_section": "Chapathi Varieties",
+      "price": 78,
+      "description": "Delight in the delectable blend of fluffy eggs and savory flavors wrapped in a warm, golden-brown chapathi.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chapathi Mutton Mix",
+      "category": "non-veg",
+      "menu_section": "Chapathi Varieties",
+      "price": 264,
+      "description": "A flavorful and succulent blend of tender mutton accompanied by the perfect complement of freshly made chapathis.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chapathi Chicken Kothu",
+      "category": "non-veg",
+      "menu_section": "Chapathi Varieties",
+      "price": 225,
+      "description": "A mouthwatering and irresistible blend of tender chicken and flaky chapathi, bursting with flavor.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chapathi Mutton Kothu",
+      "category": "non-veg",
+      "menu_section": "Chapathi Varieties",
+      "price": 236,
+      "description": "A delightful blend of tender mutton and flaky chapathi, creating an irresistible combination of flavors.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Non Veg Chapathi Kothu",
+      "category": "non-veg",
+      "menu_section": "Chapathi Varieties",
+      "price": 156,
+      "description": "A delectable fusion of homemade chapathi and seasoned non-veg delights, creating a tantalizing dish bursting with flavors.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Country Chicken Fried Rice",
+      "category": "non-veg",
+      "menu_section": "Fried Rice & Noodles",
+      "price": 255,
+      "description": "Mild and neat chicken pieces tossed with an oriental touch.",
+      "image_url": "",
+      "visual_motif": "biryani",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Chukka",
+      "category": "non-veg",
+      "menu_section": "Starters",
+      "price": 177,
+      "description": "Tender, flavorful mutton cooked to perfection, a lip-smacking delight for meat lovers.",
+      "image_url": "/static/orders/images/dish_chettinad_mutton_chukka_1797598136006.jpg",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 1
+    },
+    {
+      "name": "Chicken Leg Piece",
+      "category": "non-veg",
+      "menu_section": "Starters",
+      "price": 99,
+      "description": "Juicy and savory, this delectable chicken starter will satisfy your cravings for meaty goodness.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Brain Egg Roast",
+      "category": "non-veg",
+      "menu_section": "Starters",
+      "price": 138,
+      "description": "A delectable starter boasting a harmonious blend of tender mutton brain and savory egg roast, perfect to tantalize your taste buds.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Eeral Gravy",
+      "category": "non-veg",
+      "menu_section": "Starters",
+      "price": 138,
+      "description": "Savor the succulent flavors of this delectable chicken dish immersed in a rich aromatic gravy.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Chukka Fry",
+      "category": "non-veg",
+      "menu_section": "Starters",
+      "price": 197,
+      "description": "Tender and flavorful, this irresistible mutton dish is cooked to perfection, promising a delightful beginning to your meal.",
+      "image_url": "/static/orders/images/dish_chettinad_mutton_chukka_1797598136006.jpg",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken 65",
+      "category": "non-veg",
+      "menu_section": "Starters",
+      "price": 149,
+      "description": "A spicy, deep-fried chicken dish, where its flavour can be attributed to red chillies in an exclusive Indian style.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken 65 Boneless",
+      "category": "non-veg",
+      "menu_section": "Starters",
+      "price": 156,
+      "description": "Crispy and flavorful, this boneless chicken starter is a succulent delight that will leave you craving for more.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Kudal Gravy",
+      "category": "non-veg",
+      "menu_section": "Starters",
+      "price": 156,
+      "description": "A succulent and flavorful meat-based delight, Mutton Kudal Gravy tantalizes your taste buds with its rich and aromatic gravy.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Plain Omlette",
+      "category": "snacks",
+      "menu_section": "Eggs",
+      "price": 39,
+      "description": "A dish made from beaten eggs, fried with butter or oil in a frying pan.",
+      "image_url": "",
+      "visual_motif": "plate",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Egg Poriyal",
+      "category": "snacks",
+      "menu_section": "Eggs",
+      "price": 35,
+      "description": "Tantalizing eggs sauteed to perfection, boasting flavors that will leave you craving for more.",
+      "image_url": "",
+      "visual_motif": "plate",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Plain Egg Poriyal",
+      "category": "snacks",
+      "menu_section": "Eggs",
+      "price": 39,
+      "description": "A delectable egg dish that is simple and comforting, perfect for egg lovers.",
+      "image_url": "",
+      "visual_motif": "plate",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Omlette",
+      "category": "snacks",
+      "menu_section": "Eggs",
+      "price": 40,
+      "description": "A delectable and flavorsome delight made with eggs, perfect for a satisfying and hearty meal.",
+      "image_url": "",
+      "visual_motif": "plate",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Boil [Full]",
+      "category": "snacks",
+      "menu_section": "Eggs",
+      "price": 30,
+      "description": "A flavorful egg dish that will leave your taste buds satisfied and wanting more.",
+      "image_url": "",
+      "visual_motif": "idli",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Kothu Parotta",
+      "category": "veg",
+      "menu_section": "Menu- Chandru Hotel",
+      "price": 149,
+      "description": "A delectable, flavorful Indian delicacy bursting with tantalizing flavors, perfect for a hearty veg dish.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Kothu Parotta",
+      "category": "non-veg",
+      "menu_section": "Menu- Chandru Hotel",
+      "price": 297,
+      "description": "Paratha shredded into bite-size pieces and stir-fried with mutton along with other spices.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 1
+    },
+    {
+      "name": "Chicken Kothu Parotta",
+      "category": "non-veg",
+      "menu_section": "Menu- Chandru Hotel",
+      "price": 289,
+      "description": "Paratha shredded into bite-size pieces and stir-fried with chicken along with other spices.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Mix Parotta",
+      "category": "non-veg",
+      "menu_section": "Menu- Chandru Hotel",
+      "price": 255,
+      "description": "A mouthwatering medley of tender mutton and flaky parotta, bursting with savory flavors.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Egg Rice",
+      "category": "non-veg",
+      "menu_section": "Menu- Chandru Hotel",
+      "price": 169,
+      "description": "Rice cooked with star anise, celery, mace and garlic wok fried with vegetables and boiled eggs.",
+      "image_url": "",
+      "visual_motif": "biryani",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Rice",
+      "category": "non-veg",
+      "menu_section": "Menu- Chandru Hotel",
+      "price": 197,
+      "description": "A deliciously non spicy preparation with rice and juicy chicken chunks tossed in fiery sauce.",
+      "image_url": "",
+      "visual_motif": "biryani",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Noodles",
+      "category": "non-veg",
+      "menu_section": "Menu- Chandru Hotel",
+      "price": 207,
+      "description": "Boiled noodles mixed with pieces of chicken to have the exclusive Chinese taste served with sauces.",
+      "image_url": "",
+      "visual_motif": "plate",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Ceylone Parotta",
+      "category": "veg",
+      "menu_section": "Menu- Chandru Hotel",
+      "price": 149,
+      "description": "Deliciously flaky and flavorful, this mouthwatering parotta from Chandru Hotel is a veg lover's dream.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Veg Rice",
+      "category": "veg",
+      "menu_section": "Menu- Chandru Hotel",
+      "price": 156,
+      "description": "A deliciously non spicy preparation with juicy mixed vegetables chunks tossed in fiery sauce.",
+      "image_url": "",
+      "visual_motif": "biryani",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Egg Noodles",
+      "category": "non-veg",
+      "menu_section": "Menu- Chandru Hotel",
+      "price": 169,
+      "description": "Spicy and delicious noodles sauteed with egg and sauces.",
+      "image_url": "",
+      "visual_motif": "plate",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Kudal Egg Roast",
+      "category": "non-veg",
+      "menu_section": "Quail",
+      "price": 156,
+      "description": "Tender and flavorful roast combining succulent mutton, aromatic spices, and luscious quail eggs for a delectable non-veg delight.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Kudal Onion Roast",
+      "category": "non-veg",
+      "menu_section": "Quail",
+      "price": 138,
+      "description": "Savor the succulent flavors of tender mutton, caramelized onions, and the perfect blend of spices in this mouthwatering roast.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Kaadai Egg Roast",
+      "category": "non-veg",
+      "menu_section": "Quail",
+      "price": 215,
+      "description": "Tender quail eggs cooked to perfection in a flavorful roast that will leave your taste buds craving for more.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Kudal Gravy",
+      "category": "non-veg",
+      "menu_section": "Quail",
+      "price": 117,
+      "description": "Tasty and spicy mutton gravy.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Egg Veechu Parotta",
+      "category": "snacks",
+      "menu_section": "Parotta",
+      "price": 60,
+      "description": "A mouthwatering non-veg delicacy offering a delectable twist to traditional parotta.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Veechu Parotta",
+      "category": "snacks",
+      "menu_section": "Parotta",
+      "price": 49,
+      "description": "Crispy, layered and filled with a delightful assortment of vegetables, this tantalizing Parotta will transport your taste buds to culinary bliss.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Parotta",
+      "category": "snacks",
+      "menu_section": "Parotta",
+      "price": 34,
+      "description": "Flaky Tawa parotta with refined wheat flour served with salna.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Veg Kothu Parotta",
+      "category": "veg",
+      "menu_section": "Parotta",
+      "price": 109,
+      "description": "Mixed vegetable and Tawa scrambled parotta relish.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Nice Dosai",
+      "category": "veg",
+      "menu_section": "Dosai",
+      "price": 68,
+      "description": "Thin and Crispy dosa served with Sambar and Chutney.",
+      "image_url": "",
+      "visual_motif": "dosa",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Onion Roast Dosai",
+      "category": "veg",
+      "menu_section": "Dosai",
+      "price": 129,
+      "description": "Thin and crispy dosa roasted in ghee and stuffed with onion; served with sambar and 2 chutneys.",
+      "image_url": "",
+      "visual_motif": "dosa",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Bun Dosai",
+      "category": "veg",
+      "menu_section": "Dosai",
+      "price": 78,
+      "description": "A delectable and flavor-packed veg delicacy from the Dosai category, offering a delightful burst of flavors.",
+      "image_url": "",
+      "visual_motif": "dosa",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Egg Roast Dosai",
+      "category": "non-veg",
+      "menu_section": "Dosai",
+      "price": 89,
+      "description": "Savor the delectable blend of crispy dosai and savory egg roast, a perfect indulgence for non-vegetarian dosai lovers.",
+      "image_url": "",
+      "visual_motif": "dosa",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Special Dosai",
+      "category": "veg",
+      "menu_section": "Dosai",
+      "price": 79,
+      "description": "A delectable and flavorful vegetarian delight from the Dosai category, guaranteed to satisfy your taste buds.",
+      "image_url": "",
+      "visual_motif": "dosa",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Ghee Roast",
+      "category": "veg",
+      "menu_section": "Dosai",
+      "price": 159,
+      "description": "A flavorful and aromatic South Indian delicacy that will leave your taste buds craving for more.",
+      "image_url": "/static/orders/images/dish_ghee_masala_dosa_1797598134828.jpg",
+      "visual_motif": "dosa",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Veg Dosai",
+      "category": "veg",
+      "menu_section": "Dosai",
+      "price": 109,
+      "description": "A delectable and flavorful vegetarian delight served as a crispy dosai.",
+      "image_url": "",
+      "visual_motif": "dosa",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Onion Uthappam",
+      "category": "veg",
+      "menu_section": "Dosai",
+      "price": 99,
+      "description": "A delectable thickish South Indian fried dosa made of rice flour batter with a generous topping of thinly sliced onions, green chilies, coriander and ground whole spices.",
+      "image_url": "",
+      "visual_motif": "paniyaram",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Uthappam",
+      "category": "veg",
+      "menu_section": "Dosai",
+      "price": 39,
+      "description": "A delectable thickish South Indian fried dosa made of rice flour batter.",
+      "image_url": "",
+      "visual_motif": "paniyaram",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Kari Dosai",
+      "category": "non-veg",
+      "menu_section": "Dosai",
+      "price": 236,
+      "description": "Steamy dosa stuffed with delicious spicy Mutton kari.",
+      "image_url": "",
+      "visual_motif": "kari-dosai",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Kari Dosai",
+      "category": "non-veg",
+      "menu_section": "Dosai",
+      "price": 239,
+      "description": "Steamy dosa stuffed with delicious spicy chicken kari.",
+      "image_url": "",
+      "visual_motif": "kari-dosai",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Chukka Egg Roast",
+      "category": "non-veg",
+      "menu_section": "Mutton Specials",
+      "price": 197,
+      "description": "Tender mutton cooked with aromatic spices, paired with moist egg roast for an indulgent and flavorful meal.",
+      "image_url": "/static/orders/images/dish_chettinad_mutton_chukka_1797598136006.jpg",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Mutton Chukka Onion Roast",
+      "category": "non-veg",
+      "menu_section": "Mutton Specials",
+      "price": 177,
+      "description": "Delight in the rich flavors of tender mutton perfectly roasted with onions, offering a delectable twist on a classic.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Chukka Onion Roast",
+      "category": "non-veg",
+      "menu_section": "All Specials",
+      "price": 156,
+      "description": "A flavorful and savory chicken dish featuring tender and juicy meat cooked with aromatic onions and tantalizing spices.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Eeral Egg Roast",
+      "category": "non-veg",
+      "menu_section": "All Specials",
+      "price": 156,
+      "description": "Deliciously roasted chicken combined with tender eeral (liver) and a luscious egg, a special dish to savor.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Chukka Egg Roast",
+      "category": "non-veg",
+      "menu_section": "All Specials",
+      "price": 177,
+      "description": "Spicy Chicken chukka roast.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Chukka Paper Roast",
+      "category": "non-veg",
+      "menu_section": "All Specials",
+      "price": 156,
+      "description": "A flavorful and mouthwatering chicken dish, bursting with rich flavors and aromatic spices.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Leg Piece Pepper Fry",
+      "category": "non-veg",
+      "menu_section": "All Specials",
+      "price": 156,
+      "description": "A succulent chicken leg piece infused with aromatic spices, offering a burst of flavor and irresistible tenderness.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Eeral Onion Roast",
+      "category": "non-veg",
+      "menu_section": "All Specials",
+      "price": 138,
+      "description": "A succulent and flavorful roast featuring tender chicken and caramelized onions, perfect for a special occasion.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Egg Kothu Parotta",
+      "category": "non-veg",
+      "menu_section": "All Specials",
+      "price": 210,
+      "description": "A delightful blend of tender chicken, scrambled eggs, and flaky parotta, offering a burst of flavors in every bite.",
+      "image_url": "",
+      "visual_motif": "parotta",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Leg Piece Onion Fry",
+      "category": "non-veg",
+      "menu_section": "All Specials",
+      "price": 138,
+      "description": "Flavorful and succulent chicken leg piece fried with caramelized onions, creating a delectable feast for meat lovers.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Eeral Pepper Roast",
+      "category": "non-veg",
+      "menu_section": "All Specials",
+      "price": 138,
+      "description": "A delectable non-vegetarian delight with succulent chicken and a delightful mix of flavors.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chinthamani Chicken",
+      "category": "non-veg",
+      "menu_section": "Main Course",
+      "price": 149,
+      "description": "Small pieces of chicken tossed with small onion and red chillies in gingelly oil.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Ginger Gravy",
+      "category": "non-veg",
+      "menu_section": "Main Course",
+      "price": 180,
+      "description": "Tender chicken simmered in a warm, aromatic ginger-spiced gravy.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Kada Onion Egg Fry",
+      "category": "non-veg",
+      "menu_section": "Main Course",
+      "price": 199,
+      "description": "Quail stir-fried with caramelized onions, spices, and fluffy egg.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Kada 65",
+      "category": "non-veg",
+      "menu_section": "Main Course",
+      "price": 150,
+      "description": "Crispy spiced fried quail finished with red chillies and curry leaves.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Wings [2 Pieces]",
+      "category": "non-veg",
+      "menu_section": "Main Course",
+      "price": 139,
+      "description": "Juicy american style fried wings with a twist of indian street flavours and deliciousness.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Kada Onion Fry",
+      "category": "non-veg",
+      "menu_section": "Main Course",
+      "price": 170,
+      "description": "Flavorful quail pan-fried with golden shallots and traditional spices.",
+      "image_url": "",
+      "visual_motif": "chukka",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Chicken Biryani",
+      "category": "non-veg",
+      "menu_section": "Biryani",
+      "price": 215,
+      "description": "Richly flavored aromatic rice layered with marinated chicken pieces in a delicate blend of spices.",
+      "image_url": "/static/orders/images/dish_madurai_chicken_biryani_1797598134694.jpg",
+      "visual_motif": "biryani",
+      "is_available": 1,
+      "is_special": 1
+    },
+    {
+      "name": "Egg Biryani",
+      "category": "non-veg",
+      "menu_section": "Biryani",
+      "price": 135,
+      "description": "Richly flavored aromatic rice layered with boiled eggs in a delicate blend of spices.",
+      "image_url": "",
+      "visual_motif": "biryani",
+      "is_available": 1,
+      "is_special": 0
+    },
+    {
+      "name": "Plain Biryani",
+      "category": "veg",
+      "menu_section": "Biryani",
+      "price": 138,
+      "description": "Biryani served with brinjal masala and raita.",
+      "image_url": "",
+      "visual_motif": "biryani",
+      "is_available": 1,
+      "is_special": 0
+    }
+  ],
+  "combos": [
+    {
+      "title": "Chapathi & Chicken Mix Combo",
+      "description": "Chapathi Chicken Mix paired with Egg Chapathi and crisp Plain Omlette.",
+      "cover_dish_name": "Chapathi Chicken Mix",
+      "discount_amount": 0,
+      "is_available": true,
+      "items": [
+        {
+          "dish_name": "Chapathi Chicken Mix",
+          "quantity": 1
+        },
+        {
+          "dish_name": "Egg Chapathi",
+          "quantity": 1
+        },
+        {
+          "dish_name": "Plain Omlette",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "title": "Dosai & Parotta Feast",
+      "description": "Aromatic Ghee Roast paired with flaky Parotta & Egg Veechu Parotta.",
+      "cover_dish_name": "Ghee Roast",
+      "discount_amount": 0,
+      "is_available": true,
+      "items": [
+        {
+          "dish_name": "Ghee Roast",
+          "quantity": 1
+        },
+        {
+          "dish_name": "Parotta",
+          "quantity": 1
+        },
+        {
+          "dish_name": "Egg Veechu Parotta",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "title": "Biryani & Chukka Family Pack",
+      "description": "2× Chicken Biryani, Mutton Chukka, and Mutton Kothu Parotta for sharing.",
+      "cover_dish_name": "Chicken Biryani",
+      "discount_amount": 0,
+      "is_available": true,
+      "items": [
+        {
+          "dish_name": "Chicken Biryani",
+          "quantity": 2
+        },
+        {
+          "dish_name": "Mutton Chukka",
+          "quantity": 1
+        },
+        {
+          "dish_name": "Mutton Kothu Parotta",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "serviceable_pincodes": [
+    "626112",
+    "626101",
+    "626105",
+    "626106",
+    "626107",
+    "626113",
+    "626114",
+    "626115",
+    "626116",
+    "626117",
+    "626118",
+    "626119",
+    "626120",
+    "626134",
+    "626135",
+    "626001",
+    "626002",
+    "626003"
+  ],
+  "addons": [
+    {
+      "id": "extra-salna",
+      "label": "Extra Salna",
+      "labelTa": "கூடுதல் சால்னா",
+      "price": 20
+    },
+    {
+      "id": "raita",
+      "label": "Cucumber Raita",
+      "labelTa": "வெள்ளரி ராய்தா",
+      "price": 25
+    },
+    {
+      "id": "appalam",
+      "label": "Crisp Appalam",
+      "labelTa": "அப்பளம்",
+      "price": 15
+    },
+    {
+      "id": "filter-coffee",
+      "label": "Filter Coffee",
+      "labelTa": "பில்டர் காபி",
+      "price": 30
+    }
+  ]
+}

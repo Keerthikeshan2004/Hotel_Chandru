@@ -1,0 +1,71 @@
+{% load static %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Hotel Chandru — Palayampatti</title>
+    <meta name="description" content="End-to-end food ordering storefront, customer accounts, and owner admin console for Food Hotel Chandru on Madurai Rd, Palayampatti." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'orders/styles.css' %}" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Sticky Espresso Header (Logo Mark Only) -->
+      <header class="site-header">
+        <div class="header-inner">
+          <button type="button" class="logo-btn" data-nav="welcome" aria-label="Food Hotel Chandru" title="Food Hotel Chandru">
+            <svg viewBox="0 0 44 44" class="logo-svg" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="22" cy="22" r="20" fill="#F5EBE0" stroke="#C89F74" stroke-width="1.5" />
+              <circle cx="22" cy="22" r="16" stroke="#8B5E3C" stroke-width="1" stroke-dasharray="2.5 2.5" />
+              <path d="M12.5 25.5C12.5 20.25 16.75 16 22 16C27.25 16 31.5 20.25 31.5 25.5H12.5Z" fill="#5C3D2E" />
+              <rect x="10.5" y="26.5" width="23" height="2.4" rx="1.2" fill="#3E2723" />
+              <circle cx="22" cy="14" r="1.8" fill="#8B5E3C" />
+              <path d="M18 11.2C18 10 19.2 9.4 19.2 8.2M22 10.6C22 9.3 23.1 8.8 23.1 7.5M26 11.2C26 10 27.2 9.4 27.2 8.2" stroke="#8B5E3C" stroke-width="1.2" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <nav class="desktop-nav" id="desktop-nav"></nav>
+
+          <div class="header-actions">
+            <div class="lang-switch" role="group" aria-label="Language selector">
+              <button type="button" class="lang-btn active" data-lang="en">EN</button>
+              <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+            </div>
+
+            <button type="button" id="auth-header-btn" class="header-user-btn" aria-label="Login / Sign Up"></button>
+
+            <button type="button" id="cart-header-btn" class="header-cart-btn" aria-label="Cart (0)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <span class="cart-label" id="cart-btn-label">Cart</span>
+              <span class="cart-badge" id="cart-btn-count">0</span>
+            </button>
+          </div>
+        </div>
+        <nav class="mobile-nav" id="mobile-nav"></nav>
+      </header>
+
+      <!-- Main Active View -->
+      <div class="main-flex" id="view-root"></div>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="footer-inner" id="footer-inner"></div>
+      </footer>
+    </div>
+
+    <!-- Dynamic Modals & Drawers Mount -->
+    <div id="cart-drawer-root"></div>
+    <div id="modal-root"></div>
+    <div id="popup-root"></div>
+    <div id="toast-root" aria-live="polite"></div>
+
+    <script src="{% static 'orders/i18n.js' %}"></script>
+    <script src="{% static 'orders/app.js' %}"></script>
+  </body>
+</html>
