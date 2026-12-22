@@ -9,9 +9,11 @@ class CustomerAccount(models.Model):
 
     name = models.CharField(max_length=80)
     mobile = models.CharField(max_length=15, unique=True)
+    email = models.EmailField(max_length=160, blank=True, default='')
     address = models.CharField(max_length=250)
     pincode = models.CharField(max_length=6, default='626112')
     pin_hash = models.CharField(max_length=255, blank=True, default='')
+    token_version = models.PositiveIntegerField(default=1)
     role = models.CharField(max_length=16, choices=ROLE_CHOICES, default='customer')
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -128,3 +130,37 @@ class AppSetting(models.Model):
 
     def __str__(self):
         return self.key
+
+
+class DishSection(models.Model):
+    name = models.CharField(max_length=60, unique=True)
+    sort_order = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['sort_order', 'id']
+
+    def __str__(self):
+        return self.name
+
+
+class OtpVerification(models.Model):
+    mobile = models.CharField(max_length=15, db_index=True)
+    email = models.EmailField(max_length=160, blank=True, default='')
+    otp_hash = models.CharField(max_length=255)
+    desk_code_enc = models.CharField(max_length=255, blank=True, default='')
+    delivery_mode = models.CharField(max_length=24, default='brevo_email')
+    attempts = models.PositiveSmallIntegerField(default=0)
+    max_attempts = models.PositiveSmallIntegerField(default=5)
+    expires_at = models.DateTimeField()
+    verified_at = models.DateTimeField(null=True, blank=True)
+    used_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-id']
+
+    def __str__(self):
+        return f'OTP #{self.id} ({self.mobile})'
+
+

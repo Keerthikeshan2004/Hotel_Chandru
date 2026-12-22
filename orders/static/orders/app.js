@@ -3,23 +3,77 @@
   'use strict';
 
   var I18N = window.CHANDRU_I18N;
-  var HERO_IMAGE = '/static/orders/images/hero_chandru_bistro_1797598133567.jpg';
+  var HERO_SLIDES = [
+    {
+      image: '/static/orders/images/hero_dosa_morning.png',
+      alt: 'Sunlit Hotel Chandru table with golden ghee roast dosa and brass filter coffee',
+      eyebrowEn: 'Heritage Madurai Kitchen',
+      eyebrowTa: 'பாரம்பரிய மதுரை சமையலறை',
+      titleBeforeEn: 'Hotel',
+      titleAccentEn: 'Chandru',
+      titleBeforeTa: 'ஹோட்டல்',
+      titleAccentTa: 'சந்துரு',
+      subEn: 'Authentic South Indian tiffins, golden ghee roast dosai, and brass-dabara filter coffee served fresh daily on Madurai Road, Palayampatti.',
+      subTa: 'பாளையம்பட்டி மதுரை சாலையில் தினமும் புதிதாகச் செய்யப்படும் நெய் ரோஸ்ட், டிபன் மற்றும் கும்பகோணம் பில்டர் காபி.',
+      ctaEn: 'Explore Menu',
+      ctaTa: 'உணவுப் பட்டியல்',
+      ctaCat: 'all',
+    },
+    {
+      image: '/static/orders/images/hero_royal_biryani_1797941897885.jpg',
+      alt: 'Aromatic Madurai seeraga samba biryani prepared with whole spices',
+      eyebrowEn: 'Seeraga Samba Signature',
+      eyebrowTa: 'சீரக சம்பா சிறப்பு',
+      titleBeforeEn: 'Royal Madurai',
+      titleAccentEn: 'Biryani',
+      titleBeforeTa: 'பாரம்பரிய மதுரை',
+      titleAccentTa: 'பிரியாணி',
+      subEn: 'Slow-cooked in brass handis with fragrant whole spices, caramelized shallots, and tender cuts crafted fresh for every afternoon.',
+      subTa: 'மணக்கும் முழு மசாலா மற்றும் சீரக சம்பா அரிசியுடன் தினமும் சூடாகத் தயாரிக்கப்படும் மதுரை பிரியாணி வகைகள்.',
+      ctaEn: 'Order Non-Veg',
+      ctaTa: 'அசைவ உணவுகள்',
+      ctaCat: 'non-veg',
+    },
+    {
+      image: '/static/orders/images/hero_chettinad_evening_1797941932017.jpg',
+      alt: 'Evening Chettinad dining table with hot parotta, chukka, and evening savories',
+      eyebrowEn: 'Evening Specialties',
+      eyebrowTa: 'மாலை நேர சிறப்புகள்',
+      titleBeforeEn: 'Crafted for',
+      titleAccentEn: 'Gatherings',
+      titleBeforeTa: 'குடும்பத்துடன்',
+      titleAccentTa: 'விருந்து',
+      subEn: 'Flaky Madurai parotta, pepper-roasted mutton chukka, hot chapathi varieties, and crisp evening snacks delivered warm to your door.',
+      subTa: 'சூடான மதுரை பரோட்டா, மட்டன் சுக்கா, சப்பாத்தி வகைகள் மற்றும் மாலை நேர சிற்றுண்டிகள் உங்கள் இல்லம் தேடி.',
+      ctaEn: 'View Snacks & More',
+      ctaTa: 'சிற்றுண்டிகளைப் பார்க்க',
+      ctaCat: 'snacks',
+    },
+  ];
   var MADURAI_FAVS = [
     'Chicken Biryani',
     'Mutton Kothu Parotta',
     'Mutton Chukka',
     'Ghee Roast',
-    'Chicken Kari Dosai',
-    'Chicken 65',
-    'Chinthamani Chicken',
   ];
   var IMAGE_PRESETS = [
     { label: 'Minimalist Culinary Plate (Default SVG)', value: '' },
-    { label: 'Ghee Masala Dosa Photo', value: '/static/orders/images/dish_ghee_masala_dosa_1797598134828.jpg' },
+    { label: 'Ghee Roast Dosa Photo', value: '/static/orders/images/dish_ghee_masala_dosa_1797598134828.jpg' },
+    { label: 'Idli Sambar Photo', value: '/static/orders/images/dish_idli_sambar_1797941900872.jpg' },
+    { label: 'Ghee Ven Pongal Photo', value: '/static/orders/images/dish_ven_pongal_1797941901501.jpg' },
     { label: 'South Indian Veg Meals Photo', value: '/static/orders/images/dish_south_indian_meals_1797598134901.jpg' },
-    { label: 'Madurai Chicken Biryani Photo', value: '/static/orders/images/dish_madurai_chicken_biryani_1797598134694.jpg' },
-    { label: 'Chettinad Mutton Chukka Photo', value: '/static/orders/images/dish_chettinad_mutton_chukka_1797598136006.jpg' },
-    { label: 'Medu Vada & Filter Coffee Photo', value: '/static/orders/images/dish_medu_vada_coffee_1797598136930.jpg' },
+    { label: 'Paneer Butter Masala Photo', value: '/static/orders/images/dish_paneer_masala_1797941902632.jpg' },
+    { label: 'Wheat Chapathi Photo', value: '/static/orders/images/dish_wheat_chapathi_1797941900842.jpg' },
+    { label: 'Madurai Parotta Photo', value: '/static/orders/images/dish_madurai_parotta_1797941933256.jpg' },
+    { label: 'Mutton Kothu Parotta Photo', value: '/static/orders/images/dish_mutton_kothu_1797941901757.jpg' },
+    { label: 'Chicken Biryani Photo', value: '/static/orders/images/dish_madurai_chicken_biryani_1797598134694.jpg' },
+    { label: 'Mutton Biryani Photo', value: '/static/orders/images/dish_mutton_biryani_1797941931690.jpg' },
+    { label: 'Mutton Chukka Photo', value: '/static/orders/images/dish_chettinad_mutton_chukka_1797598136006.jpg' },
+    { label: 'Chicken 65 Photo', value: '/static/orders/images/dish_chicken_65_1797941935070.jpg' },
+    { label: 'Chicken Kari Dosai Photo', value: '/static/orders/images/dish_kari_dosai_1797941934475.jpg' },
+    { label: 'Medu Vada Photo', value: '/static/orders/images/dish_medu_vada_coffee_1797598136930.jpg' },
+    { label: 'Onion Bajji Photo', value: '/static/orders/images/dish_onion_bajji_1797941936198.jpg' },
+    { label: 'Filter Coffee Photo', value: '/static/orders/images/dish_filter_coffee_1797941935919.jpg' },
   ];
   var ORDER_STATUSES = ['Pending', 'Preparing', 'Ready', 'Delivered', 'Cancelled'];
   var MODIFY_WINDOW_MS = 2 * 60 * 1000;
@@ -28,7 +82,10 @@
     lang: readStorage('chandru_lang') === 'ta' ? 'ta' : 'en',
     favorites: readJsonStorage('chandru_favorites', []),
     view: 'welcome',
+    heroSlide: 0,
+    heroTimer: null,
     dishes: [],
+    categories: [],
     combos: [],
     kitchenOpen: true,
     user: null,
@@ -47,6 +104,8 @@
     toastTimer: null,
     // Admin state
     adminTab: 'overview',
+    salesRange: 7,
+    showSalesGraph: true,
     adminSummary: null,
     adminOrders: [],
     adminDishes: [],
@@ -54,14 +113,21 @@
     adminCustomers: [],
     adminOrderFilter: 'all',
     adminMenuFilter: '',
+    categoryErr: '',
+    categoryNotice: '',
+    newCategoryName: '',
     adminAutoPoll: true,
     adminSound: false,
     adminKnownOrderCount: 0,
     adminPollTimer: null,
     adminDishImageUrl: '',
+    adminDishDraft: null,
+    adminUploadingImage: false,
+    adminUploadStatus: '',
     countdownTimer: null,
     // Active modal info
     modal: null,
+    mobileMenuOpen: false,
   };
 
   function readStorage(key) {
@@ -165,14 +231,14 @@
     if (src) {
       return '<img class="dish-visual" src="' + esc(src) + '" alt="' + esc(label) + '" loading="lazy" />';
     }
-    var accent = dish.category === 'veg' ? '#6F4E37' : dish.category === 'non-veg' ? '#7F1D1D' : '#9A6324';
+    var accent = dish.category === 'veg' ? '#9A7439' : dish.category === 'non-veg' ? '#7F1D1D' : '#7D5D2B';
     return (
       '<div class="dish-svg-fallback ' + esc(dish.category) + '">' +
       '<svg viewBox="0 0 160 110" width="96" height="66" fill="none" aria-hidden="true">' +
-      '<circle cx="80" cy="55" r="40" fill="#FFFDF9" stroke="#E3D5C6" stroke-width="2"/>' +
-      '<circle cx="80" cy="55" r="29" stroke="#D4A373" stroke-width="1" stroke-dasharray="3 3"/>' +
-      '<ellipse cx="80" cy="58" rx="22" ry="12" fill="#EFE4D4" stroke="' + accent + '" stroke-width="1.6"/>' +
-      '<path d="M64 56 C72 46, 88 46, 96 56" stroke="' + accent + '" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<circle cx="80" cy="55" r="40" fill="#FFFFFF" stroke="#E5DDD0" stroke-width="1.8"/>' +
+      '<circle cx="80" cy="55" r="29" stroke="#C8A870" stroke-width="1" stroke-dasharray="3 3"/>' +
+      '<ellipse cx="80" cy="58" rx="22" ry="12" fill="#F2ECE1" stroke="' + accent + '" stroke-width="1.5"/>' +
+      '<path d="M64 56 C72 46, 88 46, 96 56" stroke="' + accent + '" stroke-width="1.5" stroke-linecap="round"/>' +
       '</svg>' +
       '<span>' + esc(label) + '</span>' +
       '</div>'
@@ -232,7 +298,37 @@
       return '<button type="button" class="' + cls + '" data-nav="' + it.id + '">' + esc(it.label) + '</button>';
     }).join('');
     document.getElementById('desktop-nav').innerHTML = navHtml;
-    document.getElementById('mobile-nav').innerHTML = navHtml;
+
+    // Tectha-style slide-down mobile drawer
+    var drawer = document.getElementById('mobile-drawer');
+    var toggleBtn = document.getElementById('mobile-menu-toggle');
+    var menuIcon = document.getElementById('mobile-menu-icon');
+    if (drawer) {
+      drawer.classList.toggle('hidden', !state.mobileMenuOpen);
+      var mobileNavHtml = navItems.map(function (it) {
+        var cls = 'mobile-nav-item' + (state.view === it.id ? ' active' : '') + (it.admin ? ' admin-link' : '');
+        return '<button type="button" class="' + cls + '" data-nav="' + it.id + '"><span>' + esc(it.label) + '</span><span aria-hidden="true">→</span></button>';
+      }).join('');
+      var authLabel = state.user ? ((state.user.role === 'owner' ? 'ChandruAdmin' : (state.user.name || '').split(' ')[0]) + ' · ' + tr.navProfile) : tr.navLoginSignup;
+      drawer.innerHTML =
+        '<div class="mobile-drawer-inner">' +
+        mobileNavHtml +
+        '<div class="mobile-drawer-foot">' +
+        '<div class="lang-switch" role="group" aria-label="Language selector">' +
+        '<button type="button" class="lang-btn' + (state.lang === 'en' ? ' active' : '') + '" data-lang="en">EN</button>' +
+        '<button type="button" class="lang-btn' + (state.lang === 'ta' ? ' active' : '') + '" data-lang="ta">தமிழ்</button>' +
+        '</div>' +
+        '<button type="button" class="header-user-btn' + (state.view === 'profile' ? ' active' : '') + '" id="auth-mobile-btn">' +
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C8A870" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>' +
+        '<span>' + esc(authLabel) + '</span></button>' +
+        '</div></div>';
+    }
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', state.mobileMenuOpen ? 'true' : 'false');
+    if (menuIcon) {
+      menuIcon.innerHTML = state.mobileMenuOpen
+        ? '<line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" />'
+        : '<line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" />';
+    }
 
     document.querySelectorAll('.lang-btn').forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === state.lang);
@@ -241,81 +337,218 @@
     var userBtn = document.getElementById('auth-header-btn');
     userBtn.classList.toggle('active', state.view === 'profile');
     if (state.user) {
-      var first = (state.user.name || '').split(' ')[0];
+      var first = state.user.role === 'owner' ? 'ChandruAdmin' : (state.user.name || '').split(' ')[0];
       userBtn.setAttribute('aria-label', tr.navProfile);
       userBtn.innerHTML =
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4A373" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>' +
-        '<span class="header-user-label">' + esc(first) + '</span>';
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C8A870" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>' +
+        '<span>' + esc(first) + '</span>';
     } else {
       userBtn.setAttribute('aria-label', tr.navLoginSignup);
       userBtn.innerHTML =
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4A373" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>' +
-        '<span class="header-user-label">' + esc(tr.navLoginSignup) + '</span>';
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C8A870" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>' +
+        '<span>' + esc(tr.navLoginSignup) + '</span>';
     }
 
     document.getElementById('cart-btn-label').textContent = tr.navCart;
     document.getElementById('cart-btn-count').textContent = String(cartCount());
 
-    // Footer
+    // Tectha-Style Enterprise 4-Column Sitemap Footer (Taj Obsidian & Gold)
+    var isTa = state.lang === 'ta';
     document.getElementById('footer-inner').innerHTML =
-      '<div style="display:flex;flex-direction:column;gap:0.25rem">' +
-      '<p style="font-weight:700;color:#2C1A12">' + esc(tr.brandFull) + '</p>' +
-      '<p><strong>' + esc(tr.addressFooterLabel) + ':</strong> ' + esc(tr.addressLine) + '</p>' +
-      '<p style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem">' +
-      '<span><strong>' + esc(tr.phoneFooterLabel) + ':</strong> <a href="tel:09698125969" class="font-mono">' + esc(tr.phoneDisplay) + '</a></span>' +
-      '<a href="https://wa.me/919698125969?text=Hello%20Hotel%20Chandru%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="pill-tag" style="text-decoration:none">' + esc(tr.whatsappChatBtn) + '</a>' +
-      '</p></div>' +
-      '<div class="footer-links">' +
-      '<button type="button" data-explore="veg">' + esc(tr.tabVeg) + '</button>' +
-      '<button type="button" data-explore="non-veg">' + esc(tr.tabNonVeg) + '</button>' +
-      '<button type="button" data-explore="snacks">' + esc(tr.tabSnacks) + '</button>' +
-      '<span>' + esc(tr.openDailyFooter) + '</span>' +
+      '<div class="footer-grid">' +
+      '<div class="footer-col">' +
+      '<p class="footer-brand-name">' + esc(tr.brandFull) + '</p>' +
+      '<p class="footer-text">' + esc(isTa ? 'தினமும் புதிதாக அரைத்த மசாலாவுடன் பாரம்பரிய மதுரை சுவைகள்.' : 'Heritage Madurai dining prepared fresh daily with hand-ground spices and warm hospitality.') + '</p>' +
+      '</div>' +
+      '<div class="footer-col">' +
+      '<h3>' + esc(isTa ? 'பக்கங்கள்' : 'Explore') + '</h3>' +
+      '<ul class="footer-link-list">' +
+      '<li><button type="button" data-nav="welcome">' + esc(tr.navWelcome) + '</button></li>' +
+      '<li><button type="button" data-nav="menu">' + esc(tr.navMenu) + '</button></li>' +
+      '<li><button type="button" data-nav="combos">' + esc(tr.navCombos) + '</button></li>' +
+      '<li><button type="button" data-nav="specials">' + esc(tr.navSpecials) + '</button></li>' +
+      '</ul></div>' +
+      '<div class="footer-col">' +
+      '<h3>' + esc(isTa ? 'சமையல் பிரிவுகள்' : 'Kitchens') + '</h3>' +
+      '<ul class="footer-link-list">' +
+      '<li><button type="button" data-explore="veg">' + esc(tr.tabVeg) + '</button></li>' +
+      '<li><button type="button" data-explore="non-veg">' + esc(tr.tabNonVeg) + '</button></li>' +
+      '<li><button type="button" data-explore="snacks">' + esc(tr.tabSnacks) + '</button></li>' +
+      '</ul></div>' +
+      '<div class="footer-col">' +
+      '<h3>' + esc(isTa ? 'தொடர்பு & முகவரி' : 'Visit & Contact') + '</h3>' +
+      '<ul class="footer-link-list">' +
+      '<li><span class="footer-text">' + esc(tr.addressLine) + '</span></li>' +
+      '<li><a href="tel:09698125969" class="font-mono">' + esc(tr.phoneDisplay) + '</a></li>' +
+      '<li><a href="https://wa.me/919698125969?text=Hello%20Hotel%20Chandru%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer">' + esc(tr.whatsappChatBtn) + ' →</a></li>' +
+      '<li><span class="footer-text">' + esc(tr.openDailyFooter) + '</span></li>' +
+      '</ul></div></div>' +
+      '<div class="footer-bottom">' +
+      '<span>© 2026 ' + esc(tr.brandFull) + ' · Palayampatti</span>' +
+      '<span>' + esc(isTa ? 'தமிழ்நாடு 626112' : 'Tamil Nadu 626112') + '</span>' +
       '</div>';
+  }
+
+  function updateHeroSlideDom() {
+    var slide = HERO_SLIDES[state.heroSlide];
+    if (!slide) return;
+    var isTa = state.lang === 'ta';
+    document.querySelectorAll('.hero-slide-img').forEach(function (img, idx) {
+      img.classList.toggle('active', idx === state.heroSlide);
+    });
+    document.querySelectorAll('.hero-dot').forEach(function (dot, idx) {
+      dot.classList.toggle('active', idx === state.heroSlide);
+      dot.setAttribute('aria-current', idx === state.heroSlide ? 'true' : 'false');
+    });
+    var eyebrowEl = document.getElementById('hero-eyebrow-text');
+    var titleEl = document.getElementById('hero-title-text');
+    var bodyEl = document.getElementById('hero-body-text');
+    var ctaEl = document.getElementById('hero-cta-btn');
+    if (eyebrowEl) eyebrowEl.textContent = isTa ? slide.eyebrowTa : slide.eyebrowEn;
+    if (titleEl) {
+      titleEl.innerHTML = esc(isTa ? slide.titleBeforeTa : slide.titleBeforeEn) + ' <span class="hero-title-accent">' + esc(isTa ? slide.titleAccentTa : slide.titleAccentEn) + '</span>';
+    }
+    if (bodyEl) bodyEl.textContent = isTa ? slide.subTa : slide.subEn;
+    if (ctaEl) {
+      ctaEl.textContent = (isTa ? slide.ctaTa : slide.ctaEn) + ' →';
+      ctaEl.setAttribute('data-explore', slide.ctaCat);
+    }
+  }
+
+  function resetHeroAutoSlide() {
+    if (state.heroTimer) window.clearInterval(state.heroTimer);
+    state.heroTimer = window.setInterval(function () {
+      if (state.view !== 'welcome') return;
+      state.heroSlide = (state.heroSlide + 1) % HERO_SLIDES.length;
+      updateHeroSlideDom();
+    }, 5500);
   }
 
   function renderWelcome() {
     var tr = t();
+    var isTa = state.lang === 'ta';
+    var slide = HERO_SLIDES[state.heroSlide] || HERO_SLIDES[0];
     var favs = MADURAI_FAVS.map(function (name) {
       return state.dishes.find(function (d) { return d.name === name; });
     }).filter(Boolean);
-    if (!favs.length) favs = state.dishes.slice(0, 6);
+    if (!favs.length) favs = state.dishes.slice(0, 4);
+    favs = favs.slice(0, 4);
 
     var favHtml = favs.map(function (d) {
       var tx = I18N.getDishText(d, state.lang);
+      var catCls = d.category === 'non-veg' ? 'nonveg-text' : 'accent-text';
       return (
-        '<div class="fav-item">' +
-        '<button type="button" class="fav-circle" data-order-now="' + d.id + '" aria-label="' + esc(tr.orderNowBtn + ' ' + tx.name) + '">' +
+        '<article class="fav-card">' +
+        '<button type="button" class="fav-card-media" data-order-now="' + d.id + '" aria-label="' + esc(tr.orderNowBtn + ' ' + tx.name) + '">' +
         renderDishVisual(d, tx.name) +
         '</button>' +
-        '<p class="fav-name">' + esc(tx.name) + '</p>' +
-        '<p class="fav-price">₹' + Number(d.price).toFixed(0) + '</p>' +
-        '<button type="button" class="btn-soft" style="margin-top:0.5rem" data-order-now="' + d.id + '">' + esc(tr.orderNowBtn) + '</button>' +
-        '</div>'
+        '<div class="fav-card-body">' +
+        '<div class="meta-inline"><span class="' + catCls + '">' + esc(I18N.getCategoryLabel(d.category, state.lang)) + '</span></div>' +
+        '<h3 class="fav-card-title">' + esc(tx.name) + '</h3>' +
+        '<div class="fav-card-foot">' +
+        '<span class="fav-card-price">₹' + Number(d.price).toFixed(0) + '</span>' +
+        '<button type="button" class="btn-soft btn-sm" data-order-now="' + d.id + '"' + (!state.kitchenOpen ? ' disabled' : '') + '>' + esc(tr.orderNowBtn) + '</button>' +
+        '</div></div></article>'
       );
     }).join('');
 
+    var offerings = [
+      {
+        num: '01',
+        cat: 'veg',
+        title: isTa ? 'சைவ டிபன் & சாப்பாடு' : 'Vegetarian Tiffins & Meals',
+        desc: isTa ? 'கமகமக்கும் நெய் ரோஸ்ட், மிருதுவான இட்லி மற்றும் பாரம்பரிய வாழை இலை சாப்பாடு.' : 'Crisp ghee roast dosai, soft steamed idli, and classic South Indian banana-leaf meals.',
+      },
+      {
+        num: '02',
+        cat: 'non-veg',
+        title: isTa ? 'மதுரை & செட்டிநாடு அசைவம்' : 'Madurai & Chettinad Non-Veg',
+        desc: isTa ? 'மட்டன் சுக்கா, சீரக சம்பா பிரியாணி மற்றும் சூடான கறி தோசை வகைகள்.' : 'Pepper-roasted mutton chukka, seeraga samba biryani, and signature kari dosai.',
+      },
+      {
+        num: '03',
+        cat: 'snacks',
+        title: isTa ? 'சிற்றுண்டி & பில்டர் காபி' : 'Snacks & Filter Coffee',
+        desc: isTa ? 'மொறுமொறுப்பான மெதுவடை, மாலை நேர சிற்றுண்டிகள் மற்றும் கும்பகோணம் காபி.' : 'Golden medu vada, crisp evening savories, and freshly brewed brass-dabara coffee.',
+      },
+    ];
+
+    var offeringsHtml = offerings.map(function (o) {
+      return (
+        '<button type="button" class="offering-card" data-explore="' + o.cat + '">' +
+        '<span class="offering-num">' + o.num + '</span>' +
+        '<h3 class="offering-title">' + esc(o.title) + '</h3>' +
+        '<p class="offering-desc">' + esc(o.desc) + '</p>' +
+        '<span class="offering-cta">' + esc(isTa ? 'பட்டியலைப் பார்க்க' : 'Explore Section') + ' →</span>' +
+        '</button>'
+      );
+    }).join('');
+
+    var slidesHtml = HERO_SLIDES.map(function (s, idx) {
+      return '<img class="hero-slide-img' + (idx === state.heroSlide ? ' active' : '') + '" src="' + s.image + '" alt="' + esc(s.alt) + '" />';
+    }).join('');
+
+    var dotsHtml = HERO_SLIDES.map(function (_s, idx) {
+      return '<button type="button" class="hero-dot' + (idx === state.heroSlide ? ' active' : '') + '" data-hero-dot="' + idx + '" aria-label="Show slide ' + (idx + 1) + '"></button>';
+    }).join('');
+
+    var dishCount = state.dishes.length || 16;
+    var dishCountStr = (dishCount < 10 ? '0' : '') + dishCount;
+
     return (
       '<main>' +
-      '<section class="container hero-section"><div class="hero-grid">' +
-      '<div class="hero-copy"><div>' +
-      '<div class="hero-kicker">' + esc(state.lang === 'ta' ? 'பாரம்பரிய மதுரை சமையலறை' : 'Heritage Madurai Kitchen') + '</div>' +
-      '<h1 class="hero-title">' + esc(tr.heroTitle) + '</h1>' +
-      '<p class="hero-body">' + esc(tr.heroBody) + '</p>' +
-      '<div class="hero-cta"><button type="button" class="btn-primary" data-explore="all">' + esc(tr.exploreMenu) + ' →</button></div>' +
+      /* 1. Full-Bleed Tectha-Style 3-Slide Auto-Sliding Hero Carousel */
+      '<section class="hero-carousel" aria-label="Featured culinary showcase">' +
+      slidesHtml +
+      '<div class="hero-scrim-side"></div><div class="hero-scrim-vert"></div>' +
+      '<button type="button" class="hero-arrow prev" id="hero-prev-btn" aria-label="Previous slide">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>' +
+      '</button>' +
+      '<button type="button" class="hero-arrow next" id="hero-next-btn" aria-label="Next slide">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>' +
+      '</button>' +
+      '<div class="hero-carousel-inner"><div class="hero-copy">' +
+      '<span class="hero-eyebrow" id="hero-eyebrow-text">' + esc(isTa ? slide.eyebrowTa : slide.eyebrowEn) + '</span>' +
+      '<h1 class="hero-title" id="hero-title-text">' + esc(isTa ? slide.titleBeforeTa : slide.titleBeforeEn) + ' <span class="hero-title-accent">' + esc(isTa ? slide.titleAccentTa : slide.titleAccentEn) + '</span></h1>' +
+      '<p class="hero-body" id="hero-body-text">' + esc(isTa ? slide.subTa : slide.subEn) + '</p>' +
+      '<div class="hero-actions">' +
+      '<button type="button" class="btn-hero-gold" id="hero-cta-btn" data-explore="' + slide.ctaCat + '">' + esc(isTa ? slide.ctaTa : slide.ctaEn) + ' →</button>' +
+      '<button type="button" class="hero-text-link" data-explore="all">' + esc(tr.viewFullMenu) + '</button>' +
+      '</div></div></div>' +
+      '<div class="hero-bottom-bar">' +
+      '<div class="hero-dots">' + dotsHtml + '</div>' +
+      '<div class="hero-mobile-arrows">' +
+      '<button type="button" class="hero-mobile-arrow" id="hero-prev-mob" aria-label="Previous slide">‹</button>' +
+      '<button type="button" class="hero-mobile-arrow" id="hero-next-mob" aria-label="Next slide">›</button>' +
+      '</div></div></section>' +
+
+      /* 2. Full-Width 3-Column Hospitality Highlights Strip */
+      '<section class="highlights-band"><div class="container"><div class="highlights-grid">' +
+      '<div class="highlight-cell"><span class="highlight-val font-mono">30 min</span><span class="highlight-lbl">' + esc(isTa ? 'உள்ளூர் டெலிவரி' : 'Local Delivery') + '</span></div>' +
+      '<div class="highlight-cell"><span class="highlight-val font-mono">' + dishCountStr + '</span><span class="highlight-lbl">' + esc(isTa ? 'சிறப்பு உணவுகள் · அனைத்தும் புகைப்படங்களுடன்' : 'Curated Signature Dishes') + '</span></div>' +
+      '<div class="highlight-cell"><span class="highlight-val">' + esc(isTa ? 'புதிது' : 'Fresh Daily') + '</span><span class="highlight-lbl">' + esc(isTa ? 'தினமும் அரைத்த மசாலா' : 'Hand-Ground Madurai Spices') + '</span></div>' +
+      '</div></div></section>' +
+
+      /* 3. Signature Madurai Favorites Showcase */
+      '<section class="showcase-band"><div class="container">' +
+      '<div class="section-head"><div>' +
+      '<span class="eyebrow-line">' + esc(isTa ? 'சிறப்புத் தேர்வுகள்' : 'Signature Plates') + '</span>' +
+      '<h2>' + esc(tr.maduraiFavsTitle) + '</h2>' +
+      '<p>' + esc(tr.maduraiFavsSub) + '</p>' +
       '</div>' +
-      '<div class="hero-stats">' +
-      '<div><p class="hero-stat-val">30 min</p><p class="hero-stat-lbl">' + esc(state.lang === 'ta' ? 'உள்ளூர் டெலிவரி' : 'Local Delivery') + '</p></div>' +
-      '<div><p class="hero-stat-val">3</p><p class="hero-stat-lbl">' + esc(state.lang === 'ta' ? 'உணவு பிரிவுகள்' : 'Veg · Non-Veg · Snacks') + '</p></div>' +
-      '<div><p class="hero-stat-val">' + esc(state.lang === 'ta' ? 'புதிது' : 'Fresh') + '</p><p class="hero-stat-lbl">' + esc(state.lang === 'ta' ? 'தினமும் மசாலா' : 'Hand-Ground') + '</p></div>' +
-      '</div></div>' +
-      '<div class="hero-image-box"><img src="' + HERO_IMAGE + '" alt="Hotel Chandru signature South Indian dining table" /></div>' +
-      '</div></section>' +
-      '<div class="container"><div class="divider"></div></div>' +
-      '<section class="container fav-section">' +
-      '<div class="section-head"><div><h2>' + esc(tr.maduraiFavsTitle) + '</h2><p>' + esc(tr.maduraiFavsSub) + '</p></div>' +
       '<button type="button" class="btn-outline" data-explore="all">' + esc(tr.viewFullMenu) + ' →</button></div>' +
-      '<div class="fav-strip">' + favHtml + '</div>' +
-      '</section></main>'
+      '<div class="fav-grid">' + favHtml + '</div>' +
+      '</div></section>' +
+
+      /* 4. Three Daily Kitchens Offerings Band */
+      '<section class="offerings-band"><div class="container">' +
+      '<div class="section-head"><div>' +
+      '<span class="eyebrow-line">' + esc(isTa ? 'எங்கள் சமையலறைகள்' : 'Daily Kitchens') + '</span>' +
+      '<h2>' + esc(isTa ? 'உணவுப் பிரிவுகளைத் தேர்ந்தெடுக்கவும்' : 'Crafted Across Three Kitchens') + '</h2>' +
+      '</div></div>' +
+      '<div class="offerings-grid">' + offeringsHtml + '</div>' +
+      '</div></section>' +
+      '</main>'
     );
   }
 
@@ -325,17 +558,18 @@
     var qty = state.dishQtyDrafts[d.id] || 1;
     var isFav = state.favorites.indexOf(d.id) !== -1;
     var ratingText = d.reviewCount > 0 ? '★ ' + d.avgRating.toFixed(1) + ' (' + d.reviewCount + ')' : tr.newDishLabel;
+    var catCls = d.category === 'non-veg' ? 'nonveg-text' : 'accent-text';
     return (
       '<article class="dish-card">' +
       '<div class="dish-media">' +
       renderDishVisual(d, tx.name) +
-      '<div class="dish-media-badges">' +
-      '<span class="pill-tag ' + (d.category === 'non-veg' ? 'nonveg' : '') + '">' + esc(I18N.getCategoryLabel(d.category, state.lang)) + '</span>' +
-      (d.isSpecial ? '<span class="pill-tag special">' + esc(tr.specialTag) + '</span>' : '') +
-      '</div>' +
       '<button type="button" class="fav-heart-btn ' + (isFav ? 'active' : '') + '" data-toggle-fav="' + d.id + '" aria-label="Favorite">' + (isFav ? '♥' : '♡') + '</button>' +
       '</div>' +
       '<div class="dish-body">' +
+      '<div class="meta-inline">' +
+      '<span class="' + catCls + '">' + esc(I18N.getCategoryLabel(d.category, state.lang)) + '</span>' +
+      (d.isSpecial ? '<span>·</span><span class="accent-text">' + esc(tr.specialTag) + '</span>' : '') +
+      '</div>' +
       '<div class="dish-head"><h3 class="dish-title">' + esc(tx.name) + '</h3><span class="dish-price">₹' + Number(d.price).toFixed(0) + '</span></div>' +
       '<p class="dish-desc">' + esc(tx.description) + '</p>' +
       '<div class="dish-meta-row">' +
@@ -348,7 +582,7 @@
       '<span>' + qty + '</span>' +
       '<button type="button" data-qty-inc="' + d.id + '">+</button>' +
       '</div>' +
-      '<div style="display:flex;gap:0.35rem;flex-wrap:wrap;justify-content:flex-end">' +
+      '<div class="dish-action-group">' +
       '<button type="button" class="btn-outline btn-sm" data-customize="' + d.id + '">' + esc(tr.customizeBtn) + '</button>' +
       '<button type="button" class="btn-soft btn-sm" data-add-dish="' + d.id + '"' + (!state.kitchenOpen ? ' disabled' : '') + '>' + esc(tr.addBtn) + '</button>' +
       '<button type="button" class="btn-primary btn-sm" data-order-now="' + d.id + '"' + (!state.kitchenOpen ? ' disabled' : '') + '>' + esc(tr.orderNowBtn) + '</button>' +
@@ -393,29 +627,29 @@
         '<button type="button" class="btn-soft" id="float-open-cart">' + esc(tr.viewCartBtn) + '</button></div>'
       : '';
 
+    var validFavCount = state.dishes.filter(function (d) { return state.favorites.indexOf(d.id) !== -1; }).length;
     return (
       '<section class="container page-section">' +
-      '<p class="page-kicker">' + esc(tr.menuKicker) + '</p>' +
       '<h1 class="page-title">' + esc(tr.menuTitle) + '</h1>' +
       (!state.kitchenOpen ? '<div class="error-box" style="margin-top:0.85rem">' + esc(tr.kitchenClosedBanner) + '</div>' : '') +
       '<div class="sticky-chips">' + chipsHtml + '</div>' +
       '<div class="filter-bar">' +
       '<div class="filter-tabs">' +
       ['all', 'veg', 'non-veg', 'snacks', 'favorites'].map(function (c) {
-        var lbl = c === 'all' ? tr.tabAll : c === 'veg' ? tr.tabVeg : c === 'non-veg' ? tr.tabNonVeg : c === 'snacks' ? tr.tabSnacks : tr.tabFavorites;
+        var lbl = c === 'all' ? tr.tabAll : c === 'veg' ? tr.tabVeg : c === 'non-veg' ? tr.tabNonVeg : c === 'snacks' ? tr.tabSnacks : (tr.tabFavorites + (validFavCount > 0 ? ' (' + validFavCount + ')' : ''));
         return '<button type="button" class="chip ' + (state.menuCategory === c ? 'active' : '') + '" data-cat="' + c + '">' + esc(lbl) + '</button>';
       }).join('') +
       '</div>' +
       '<div class="filter-controls">' +
-      '<input class="input" id="menu-search-input" style="width:12.5rem" placeholder="' + esc(tr.searchPlaceholder) + '" value="' + esc(state.menuSearch) + '" />' +
-      '<select class="select" id="menu-sort-select" style="width:11rem">' +
+      '<input class="input" id="menu-search-input" placeholder="' + esc(tr.searchPlaceholder) + '" value="' + esc(state.menuSearch) + '" />' +
+      '<select class="select" id="menu-sort-select">' +
       '<option value="default"' + (state.menuSort === 'default' ? ' selected' : '') + '>' + esc(tr.sortDefault) + '</option>' +
       '<option value="price-asc"' + (state.menuSort === 'price-asc' ? ' selected' : '') + '>' + esc(tr.sortPriceAsc) + '</option>' +
       '<option value="price-desc"' + (state.menuSort === 'price-desc' ? ' selected' : '') + '>' + esc(tr.sortPriceDesc) + '</option>' +
       '</select></div></div>' +
       (filtered.length
         ? '<div class="dish-grid">' + filtered.map(renderDishCard).join('') + '</div>'
-        : '<div class="card" style="padding:2.5rem;text-align:center"><h3 style="margin-bottom:0.4rem">' + esc(tr.noDishesTitle) + '</h3><p style="font-size:0.85rem;color:#6D4C41;margin-bottom:1rem">' + esc(tr.noDishesBody) + '</p><button type="button" class="btn-outline" id="reset-filters-btn">' + esc(tr.resetFilters) + '</button></div>') +
+        : '<div class="card" style="padding:2.5rem;text-align:center"><h3 style="margin-bottom:0.4rem">' + esc(tr.noDishesTitle) + '</h3><p style="font-size:0.85rem;color:#66594f;margin-bottom:1rem">' + esc(tr.noDishesBody) + '</p><button type="button" class="btn-outline" id="reset-filters-btn">' + esc(tr.resetFilters) + '</button></div>') +
       floatBar +
       '</section>'
     );
@@ -433,17 +667,16 @@
         : (c.items[0] ? renderDishVisual(c.items[0].dish, c.title) : '');
       return (
         '<article class="dish-card">' +
-        '<div class="dish-media">' + imgHtml +
-        (c.discountAmount > 0 ? '<div class="dish-media-badges"><span class="pill-tag special">' + esc(tr.comboSavingsTag) + ' ₹' + Number(c.discountAmount).toFixed(0) + '</span></div>' : '') +
-        '</div>' +
+        '<div class="dish-media">' + imgHtml + '</div>' +
         '<div class="dish-body">' +
+        (c.discountAmount > 0 ? '<div class="meta-inline"><span class="accent-text">' + esc(tr.comboSavingsTag) + ' ₹' + Number(c.discountAmount).toFixed(0) + '</span></div>' : '') +
         '<div class="dish-head"><h3 class="dish-title">' + esc(c.title) + '</h3>' +
         '<div style="text-align:right">' +
-        (c.discountAmount > 0 ? '<span style="font-size:0.72rem;text-decoration:line-through;color:#6D4C41;margin-right:0.35rem">₹' + Number(c.originalTotal).toFixed(0) + '</span>' : '') +
+        (c.discountAmount > 0 ? '<span style="font-size:0.72rem;text-decoration:line-through;color:#66594f;margin-right:0.35rem">₹' + Number(c.originalTotal).toFixed(0) + '</span>' : '') +
         '<span class="dish-price">₹' + Number(c.finalPrice).toFixed(0) + '</span>' +
         '</div></div>' +
         '<p class="dish-desc">' + esc(c.description) + '</p>' +
-        '<ul style="margin:0;padding-left:1.1rem;font-size:0.78rem;color:#5C3D2E">' + listHtml + '</ul>' +
+        '<ul style="margin:0;padding-left:1.1rem;font-size:0.8rem;color:#433932">' + listHtml + '</ul>' +
         '<div class="dish-actions" style="justify-content:flex-end">' +
         '<button type="button" class="btn-soft btn-sm" data-add-combo="' + c.id + '">' + esc(tr.addComboBtn) + '</button>' +
         '<button type="button" class="btn-primary btn-sm" data-order-combo="' + c.id + '">' + esc(tr.orderComboBtn) + '</button>' +
@@ -452,9 +685,9 @@
     }).join('');
     return (
       '<section class="container page-section">' +
-      '<p class="page-kicker">' + esc(tr.navCombos) + '</p>' +
+      '<span class="eyebrow-line">' + esc(tr.navCombos) + '</span>' +
       '<h1 class="page-title">' + esc(tr.combosTitle) + '</h1>' +
-      '<p class="page-sub" style="margin-bottom:1.5rem">' + esc(tr.combosSub) + '</p>' +
+      '<p class="page-sub" style="margin-bottom:1.75rem">' + esc(tr.combosSub) + '</p>' +
       (cards ? '<div class="dish-grid">' + cards + '</div>' : '<div class="card" style="padding:2rem;text-align:center"><p>' + esc(tr.noCombosAdmin) + '</p></div>') +
       '</section>'
     );
@@ -465,12 +698,12 @@
     var specials = state.dishes.filter(function (d) { return d.isSpecial; });
     return (
       '<section class="container page-section">' +
-      '<p class="page-kicker">' + esc(tr.specialsKicker) + '</p>' +
+      '<span class="eyebrow-line">' + esc(tr.specialsKicker) + '</span>' +
       '<h1 class="page-title">' + esc(tr.specialsTitle) + '</h1>' +
-      '<p class="page-sub" style="margin-bottom:1.5rem">' + esc(tr.specialsSub) + '</p>' +
+      '<p class="page-sub" style="margin-bottom:1.75rem">' + esc(tr.specialsSub) + '</p>' +
       (specials.length
         ? '<div class="dish-grid">' + specials.map(renderDishCard).join('') + '</div>'
-        : '<div class="card" style="padding:2rem;text-align:center"><h3>' + esc(tr.noSpecialsTitle) + '</h3><p style="margin-top:0.35rem;color:#6D4C41">' + esc(tr.noSpecialsBody) + '</p></div>') +
+        : '<div class="card" style="padding:2rem;text-align:center"><h3>' + esc(tr.noSpecialsTitle) + '</h3><p style="margin-top:0.35rem;color:#66594f">' + esc(tr.noSpecialsBody) + '</p></div>') +
       '</section>'
     );
   }
@@ -490,7 +723,7 @@
           : '';
         return (
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;font-size:0.82rem;padding:0.25rem 0">' +
-          '<span>' + esc(it.dishName) + ' × ' + it.quantity + (it.optionsText ? ' <small style="color:#6D4C41">(' + esc(it.optionsText) + ')</small>' : '') + '</span>' +
+          '<span>' + esc(it.dishName) + ' × ' + it.quantity + (it.optionsText ? ' <small style="color:#66594f">(' + esc(it.optionsText) + ')</small>' : '') + '</span>' +
           '<div style="display:flex;align-items:center;gap:0.5rem">' + rateBtn + '<span class="font-mono">₹' + Number(it.lineTotal).toFixed(0) + '</span></div></div>'
         );
       }).join('');
@@ -498,15 +731,15 @@
         '<div class="order-card">' +
         '<div class="order-row">' +
         '<div style="font-size:0.8rem"><strong>#' + o.id + '</strong> · ' + esc(new Date(o.createdAt).toLocaleString()) + ' · ' + esc(I18N.getPaymentLabel(o.paymentMethod, state.lang)) + '</div>' +
-        '<span class="pill-tag ' + (o.status === 'Cancelled' ? 'nonveg' : '') + '">' + esc(I18N.getStatusLabel(o.status, state.lang)) + '</span>' +
+        '<span class="status-label ' + (o.status === 'Cancelled' ? 'danger' : '') + '">' + esc(I18N.getStatusLabel(o.status, state.lang)) + '</span>' +
         '</div>' +
-        '<div style="border-top:1px solid #EFE5D8;border-bottom:1px solid #EFE5D8;padding:0.4rem 0">' + itemsHtml + '</div>' +
+        '<div style="border-top:1px solid #e5ddd0;border-bottom:1px solid #e5ddd0;padding:0.5rem 0">' + itemsHtml + '</div>' +
         (o.cancelReason ? '<p class="error-box">' + esc(tr.cancelReasonLabel) + ': ' + esc(o.cancelReason) + '</p>' : '') +
         '<div class="order-row">' +
-        '<span style="font-size:0.75rem;color:#6D4C41">' + esc(tr.deliverTo) + ': ' + esc(o.deliveryAddress) + '</span>' +
-        '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">' +
+        '<span style="font-size:0.78rem;color:#66594f">' + esc(tr.deliverTo) + ': ' + esc(o.deliveryAddress) + '</span>' +
+        '<div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap">' +
         (canModify
-          ? '<span class="pill-tag font-mono" data-countdown="' + esc(o.createdAt) + '">' + esc(tr.timeLeftLabel) + ' ' + formatCountdown(remaining) + '</span>' +
+          ? '<span class="status-label font-mono" data-countdown="' + esc(o.createdAt) + '">' + esc(tr.timeLeftLabel) + ' ' + formatCountdown(remaining) + '</span>' +
             '<button type="button" class="btn-soft btn-sm" data-open-edit-order="' + o.id + '">' + esc(tr.editOrderBtn) + '</button>' +
             '<button type="button" class="btn-danger btn-sm" data-open-cancel-order="' + o.id + '">' + esc(tr.cancelOrderBtn) + '</button>'
           : '') +
@@ -517,10 +750,10 @@
 
     return (
       '<section class="container page-section">' +
-      '<div class="card" style="padding:1.25rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem">' +
-      '<div><p class="page-kicker">' + esc(u.role === 'owner' ? tr.profileOwnerLabel : tr.profileCustomerLabel) + '</p>' +
-      '<h1 class="page-title">' + esc(u.name) + '</h1>' +
-      '<p class="page-sub font-mono">' + esc(u.mobile) + ' · ' + esc(u.address) + ' - ' + esc(u.pincode) + '</p></div>' +
+      '<div class="card" style="padding:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.1rem">' +
+      '<div><span class="eyebrow-line">' + esc(u.role === 'owner' ? tr.profileOwnerLabel : tr.profileCustomerLabel) + '</span>' +
+      '<h1 class="page-title">' + esc(u.role === 'owner' ? 'ChandruAdmin' : u.name) + '</h1>' +
+      '<p class="page-sub font-mono">' + esc(u.role === 'owner' ? 'Administrator Account' : (u.mobile + ' · ' + u.address + ' - ' + u.pincode)) + '</p></div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:0.5rem">' +
       (u.role === 'owner' ? '<button type="button" class="btn-primary btn-sm" data-nav="admin">' + esc(tr.openOwnerPanel) + '</button>' : '') +
       '<button type="button" class="btn-soft btn-sm" id="edit-profile-btn">' + esc(tr.editDetails) + '</button>' +
@@ -530,7 +763,7 @@
       '<div><h2 style="font-size:1.4rem">' + esc(tr.orderHistoryTitle) + '</h2><p class="page-sub">' + esc(tr.orderHistorySub) + '</p></div>' +
       '<button type="button" class="btn-outline btn-sm" id="refresh-orders-btn">' + esc(tr.refresh) + '</button></div>' +
       '<div style="display:flex;flex-direction:column;gap:0.85rem">' +
-      (ordersHtml || '<div class="card" style="padding:2rem;text-align:center"><h3>' + esc(tr.noOrdersTitle) + '</h3><p style="margin:0.4rem 0 1rem;color:#6D4C41">' + esc(tr.noOrdersBody) + '</p><button type="button" class="btn-primary btn-sm" data-explore="all">' + esc(tr.browseMenuBtn) + '</button></div>') +
+      (ordersHtml || '<div class="card" style="padding:2rem;text-align:center"><h3>' + esc(tr.noOrdersTitle) + '</h3><p style="margin:0.4rem 0 1rem;color:#66594f">' + esc(tr.noOrdersBody) + '</p><button type="button" class="btn-primary btn-sm" data-explore="all">' + esc(tr.browseMenuBtn) + '</button></div>') +
       '</div></section>'
     );
   }
@@ -543,6 +776,65 @@
     if (state.adminTab === 'overview') {
       var pbT = sum.paymentBreakdown.today || {};
       var pbA = sum.paymentBreakdown.allTime || {};
+      var isTaG = state.lang === 'ta';
+      var chartHtml = '';
+      if (state.showSalesGraph) {
+        var nowG = new Date();
+        var todayStartG = new Date(nowG.getFullYear(), nowG.getMonth(), nowG.getDate());
+        var activeOrds = state.adminOrders.filter(function (o) { return o.status !== 'Cancelled'; });
+        var buckets = [];
+        if (state.salesRange === 1) {
+          [
+            { lbl: '12–6a', s: 0, e: 6 },
+            { lbl: '6–10a', s: 6, e: 10 },
+            { lbl: '10–2p', s: 10, e: 14 },
+            { lbl: '2–6p', s: 14, e: 18 },
+            { lbl: '6–10p', s: 18, e: 22 },
+            { lbl: '10–12a', s: 22, e: 24 },
+          ].forEach(function (sl) {
+            var matched = activeOrds.filter(function (o) {
+              var dt = new Date(o.createdAt);
+              return dt >= todayStartG && dt.getHours() >= sl.s && dt.getHours() < sl.e;
+            });
+            buckets.push({ label: sl.lbl, revenue: matched.reduce(function (a, o) { return a + Number(o.totalAmount || 0); }, 0), count: matched.length });
+          });
+        } else {
+          for (var di = state.salesRange - 1; di >= 0; di--) {
+            var ds = new Date(todayStartG);
+            ds.setDate(todayStartG.getDate() - di);
+            var de = new Date(ds);
+            de.setDate(ds.getDate() + 1);
+            var mDay = activeOrds.filter(function (o) {
+              var dt = new Date(o.createdAt);
+              return dt >= ds && dt < de;
+            });
+            var dLbl = di === 0 ? (isTaG ? 'இன்று' : 'Today') : ds.toLocaleDateString(isTaG ? 'ta-IN' : 'en-IN', { day: 'numeric', month: 'short' });
+            buckets.push({ label: dLbl, revenue: mDay.reduce(function (a, o) { return a + Number(o.totalAmount || 0); }, 0), count: mDay.length });
+          }
+        }
+        var maxR = Math.max.apply(null, [100].concat(buckets.map(function (b) { return b.revenue; })));
+        var winRev = buckets.reduce(function (a, b) { return a + b.revenue; }, 0);
+        var winOrd = buckets.reduce(function (a, b) { return a + b.count; }, 0);
+        chartHtml =
+          '<div class="card" style="padding:1.15rem;margin-bottom:1.25rem">' +
+          '<div class="sales-chart-head"><div><h3 style="font-size:1rem">' + esc(isTaG ? 'விற்பனை வரைபடம்' : 'Sales Overview Graph') + '</h3>' +
+          '<p class="font-mono" style="font-size:0.74rem;color:#66594f;margin-top:0.2rem">₹' + winRev.toFixed(0) + ' · ' + winOrd + ' ' + esc(isTaG ? 'ஆர்டர்கள்' : (winOrd === 1 ? 'order' : 'orders')) + '</p></div>' +
+          '<div class="sales-range-group">' +
+          [1, 3, 7].map(function (days) {
+            var dText = days + ' ' + (days === 1 ? (isTaG ? 'நாள்' : 'Day') : (isTaG ? 'நாட்கள்' : 'Days'));
+            return '<button type="button" class="sales-range-btn' + (state.salesRange === days ? ' active' : '') + '" data-sales-range="' + days + '">' + esc(dText) + '</button>';
+          }).join('') +
+          '</div></div>' +
+          '<div class="sales-chart-grid" style="grid-template-columns:repeat(' + buckets.length + ',minmax(0,1fr))">' +
+          buckets.map(function (b) {
+            var pct = b.revenue > 0 ? Math.max(8, Math.round((b.revenue / maxR) * 100)) : 2;
+            var bg = b.revenue > 0 ? 'linear-gradient(180deg, #C8A870 0%, #1F1916 100%)' : '#D4C09C';
+            return '<div class="sales-bar-col"><span class="sales-bar-val">₹' + b.revenue.toFixed(0) + '</span>' +
+              '<div class="sales-bar-track"><div class="sales-bar-fill" style="height:' + pct + '%;background:' + bg + '" title="' + esc(b.label + ': ₹' + b.revenue.toFixed(0) + ' (' + b.count + ' orders)') + '"></div></div>' +
+              '<span class="sales-bar-lbl">' + esc(b.label) + '</span></div>';
+          }).join('') +
+          '</div></div>';
+      }
       bodyHtml =
         '<div class="stats-grid">' +
         '<div class="stat-card"><p class="lbl">' + esc(tr.kpiTotalRevenue) + '</p><p class="val">₹' + Number(sum.totalRevenue || 0).toFixed(0) + '</p></div>' +
@@ -550,6 +842,7 @@
         '<div class="stat-card"><p class="lbl">' + esc(tr.kpiActiveOrders) + '</p><p class="val">' + (sum.activeOrders || 0) + '</p></div>' +
         '<div class="stat-card"><p class="lbl">' + esc(tr.kpiMenuCustomers) + '</p><p class="val">' + (sum.totalDishes || 0) + ' / ' + (sum.totalCustomers || 0) + '</p></div>' +
         '</div>' +
+        chartHtml +
         '<div class="card" style="padding:1.1rem;margin-bottom:1.25rem">' +
         '<div class="order-row" style="margin-bottom:0.75rem"><h3 style="font-size:1rem">' + esc(tr.paymentBreakdownTitle) + '</h3>' +
         '<button type="button" class="btn-soft btn-sm" id="export-csv-btn">' + esc(tr.exportCsvBtn) + '</button></div>' +
@@ -592,9 +885,9 @@
             '<select class="select" style="width:8.5rem;padding:0.3rem 0.45rem;font-size:0.75rem" data-order-status="' + o.id + '">' +
             ORDER_STATUSES.map(function (s) { return '<option value="' + s + '"' + (o.status === s ? ' selected' : '') + '>' + esc(I18N.getStatusLabel(s, state.lang)) + '</option>'; }).join('') +
             '</select></div></div>' +
-            '<div style="font-size:0.8rem;color:#4E342E">' + o.items.map(function (it) { return it.quantity + '× ' + esc(it.dishName); }).join(', ') + '</div>' +
+            '<div style="font-size:0.8rem;color:#433932">' + o.items.map(function (it) { return it.quantity + '× ' + esc(it.dishName); }).join(', ') + '</div>' +
             (o.cancelReason ? '<p class="error-box">' + esc(tr.cancelReasonLabel) + ': ' + esc(o.cancelReason) + '</p>' : '') +
-            '<div class="order-row" style="font-size:0.75rem;color:#6D4C41">' +
+            '<div class="order-row" style="font-size:0.75rem;color:#66594f">' +
             '<span>' + esc(o.deliveryAddress) + ' · ' + esc(I18N.getPaymentLabel(o.paymentMethod, state.lang)) + '</span>' +
             '<strong class="font-mono">₹' + Number(o.totalAmount).toFixed(0) + '</strong></div></div>'
           );
@@ -608,13 +901,13 @@
       });
       bodyHtml =
         '<div class="card" style="padding:1rem;margin-bottom:1rem">' +
-        '<div class="order-row" style="margin-bottom:0.5rem"><div><strong>' + esc(tr.soldOutTitle) + '</strong><p style="font-size:0.74rem;color:#6D4C41">' + esc(tr.soldOutSub) + '</p></div></div>' +
+        '<div class="order-row" style="margin-bottom:0.5rem"><div><strong>' + esc(tr.soldOutTitle) + '</strong><p style="font-size:0.74rem;color:#66594f">' + esc(tr.soldOutSub) + '</p></div></div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:0.4rem">' +
         (soldOut.length
           ? soldOut.map(function (d) {
               return '<button type="button" class="btn-danger btn-sm" data-toggle-avail="' + d.id + ':1">' + esc(d.name) + ' · ' + esc(tr.restoreBtn) + '</button>';
             }).join('')
-          : '<span style="font-size:0.78rem;color:#6D4C41">' + esc(tr.allInStockMsg) + '</span>') +
+          : '<span style="font-size:0.78rem;color:#66594f">' + esc(tr.allInStockMsg) + '</span>') +
         '</div></div>' +
         '<div class="order-row" style="margin-bottom:0.75rem">' +
         '<input class="input" id="admin-menu-search" style="max-width:18rem" placeholder="' + esc(tr.filterMenuPlaceholder) + '" value="' + esc(state.adminMenuFilter) + '" />' +
@@ -622,7 +915,7 @@
         '<div class="table-wrap"><table><thead><tr><th>' + esc(tr.colDishName) + '</th><th>' + esc(tr.colCategory) + '</th><th>' + esc(tr.colPrice) + '</th><th>' + esc(tr.colStatus) + '</th><th>' + esc(tr.colSpecial) + '</th><th>' + esc(tr.colActions) + '</th></tr></thead><tbody>' +
         rows.map(function (d) {
           return (
-            '<tr><td><div style="display:flex;align-items:center;gap:0.6rem"><div class="thumb-preview">' + renderDishVisual(d) + '</div><div><strong>' + esc(d.name) + '</strong><div style="font-size:0.7rem;color:#6D4C41">' + esc(d.menuSection) + '</div></div></div></td>' +
+            '<tr><td><div style="display:flex;align-items:center;gap:0.6rem"><div class="thumb-preview">' + renderDishVisual(d) + '</div><div><strong>' + esc(d.name) + '</strong><div style="font-size:0.7rem;color:#66594f">' + esc(d.menuSection) + '</div></div></div></td>' +
             '<td>' + esc(I18N.getCategoryLabel(d.category, state.lang)) + '</td>' +
             '<td class="font-mono">₹' + Number(d.price).toFixed(0) + '</td>' +
             '<td><button type="button" class="' + (d.isAvailable ? 'btn-soft' : 'btn-danger') + ' btn-sm" data-toggle-avail="' + d.id + ':' + (d.isAvailable ? '0' : '1') + '">' + esc(d.isAvailable ? tr.available : tr.soldOutBadge) + '</button></td>' +
@@ -631,27 +924,51 @@
           );
         }).join('') +
         '</tbody></table></div>';
+    } else if (state.adminTab === 'categories') {
+      var isTaCat = state.lang === 'ta';
+      bodyHtml =
+        '<div class="card" style="padding:1.25rem;display:flex;flex-direction:column;gap:1rem">' +
+        '<div><strong>' + esc(isTaCat ? 'உணவு வகைகளை நிர்வகிக்கவும்' : 'Manage Dish Categories') + ' (' + state.categories.length + ')</strong>' +
+        '<p style="font-size:0.75rem;color:#66594f;margin-top:0.2rem">' + esc(isTaCat ? 'சப்பாத்தி வகைகள், ஸ்டார்டர்ஸ் போன்ற புதிய வகைகளைச் சேர்க்கவும் அல்லது நீக்கவும்.' : 'Add or remove menu sections like Chapathi Variety, Starters, Biryani Specials, or Desserts.') + '</p></div>' +
+        '<form id="add-category-form" style="display:flex;flex-wrap:wrap;gap:0.65rem">' +
+        '<input class="input" id="new-category-input" maxlength="60" style="flex:1;min-width:14rem" value="' + esc(state.newCategoryName) + '" placeholder="' + esc(isTaCat ? 'புதிய வகை (எ.கா. சப்பாத்தி வகைகள்)' : 'New category (e.g., Chapathi Variety, Starters)') + '" />' +
+        '<button type="submit" class="btn-primary btn-sm">+ ' + esc(isTaCat ? 'வகை சேர்' : 'Add Category') + '</button></form>' +
+        (state.categoryErr ? '<div class="error-box">' + esc(state.categoryErr) + '</div>' : '') +
+        (state.categoryNotice ? '<div class="notice-box">' + esc(state.categoryNotice) + '</div>' : '') +
+        '<div class="cat-manage-grid">' +
+        state.categories.map(function (cat) {
+          var cnt = state.adminDishes.filter(function (d) { return d.menuSection === cat.name; }).length;
+          return (
+            '<div class="cat-manage-card">' +
+            '<div style="min-width:0"><strong style="font-size:0.88rem">' + esc(cat.name) + '</strong>' +
+            '<div class="font-mono" style="font-size:0.72rem;color:#66594f">' + cnt + ' ' + esc(isTaCat ? 'உணவுகள்' : (cnt === 1 ? 'dish' : 'dishes')) + '</div></div>' +
+            '<button type="button" class="btn-danger btn-sm" data-del-category="' + cat.id + '">' + esc(isTaCat ? 'நீக்கு' : 'Remove') + '</button></div>'
+          );
+        }).join('') +
+        '</div></div>';
     } else if (state.adminTab === 'combos') {
       bodyHtml =
-        '<div class="order-row" style="margin-bottom:0.85rem"><div><strong>' + esc(tr.combosAdminTitle) + '</strong><p style="font-size:0.75rem;color:#6D4C41">' + esc(tr.combosAdminSub) + '</p></div>' +
+        '<div class="order-row" style="margin-bottom:0.85rem"><div><strong>' + esc(tr.combosAdminTitle) + '</strong><p style="font-size:0.75rem;color:#66594f">' + esc(tr.combosAdminSub) + '</p></div>' +
         '<button type="button" class="btn-primary btn-sm" id="add-combo-btn">+ ' + esc(tr.addComboPackBtn) + '</button></div>' +
         '<div style="display:flex;flex-direction:column;gap:0.75rem">' +
         (state.adminCombos.map(function (c) {
           return (
             '<div class="order-card"><div class="order-row"><div><strong>' + esc(c.title) + '</strong> · <span class="font-mono">₹' + Number(c.finalPrice).toFixed(0) + '</span>' +
             (c.discountAmount > 0 ? ' <small>(' + esc(tr.comboSavingsTag) + ' ₹' + Number(c.discountAmount).toFixed(0) + ')</small>' : '') +
-            '<p style="font-size:0.75rem;color:#6D4C41">' + esc(c.description) + '</p></div>' +
+            '<p style="font-size:0.75rem;color:#66594f">' + esc(c.description) + '</p></div>' +
             '<div style="display:flex;gap:0.4rem"><button type="button" class="btn-outline btn-sm" data-edit-combo="' + c.id + '">' + esc(tr.editDish) + '</button><button type="button" class="btn-danger btn-sm" data-del-combo="' + c.id + '">×</button></div></div></div>'
           );
         }).join('') || '<div class="card" style="padding:2rem;text-align:center">' + esc(tr.noCombosAdmin) + '</div>') +
         '</div>';
     } else {
       bodyHtml =
-        '<div style="margin-bottom:0.75rem"><strong>' + esc(tr.customersTitle) + '</strong><p style="font-size:0.75rem;color:#6D4C41">' + esc(tr.customersSub) + '</p></div>' +
+        '<div style="margin-bottom:0.75rem"><strong>' + esc(tr.customersTitle) + '</strong><p style="font-size:0.75rem;color:#66594f">' + esc(tr.customersSub) + '</p></div>' +
         '<div class="table-wrap"><table><thead><tr><th>' + esc(tr.colCustomer) + '</th><th>' + esc(tr.colMobile) + '</th><th>' + esc(tr.colOrders) + '</th><th>' + esc(tr.colActions) + '</th></tr></thead><tbody>' +
         (state.adminCustomers.map(function (c) {
           return (
-            '<tr><td><strong>' + esc(c.name) + '</strong><div style="font-size:0.7rem;color:#6D4C41">' + esc(c.address) + ' - ' + esc(c.pincode) + '</div></td>' +
+            '<tr><td><strong>' + esc(c.name) + '</strong>' +
+            (c.email ? '<div style="font-size:0.7rem;color:#9a7439;font-family:monospace">' + esc(c.email) + '</div>' : '') +
+            '<div style="font-size:0.7rem;color:#66594f">' + esc(c.address) + ' - ' + esc(c.pincode) + '</div></td>' +
             '<td class="font-mono">' + esc(c.mobile) + '</td><td class="font-mono">' + c.orderCount + '</td>' +
             '<td><button type="button" class="btn-soft btn-sm" data-reset-pin="' + c.id + ':' + esc(c.name) + '">' + esc(tr.resetPinBtn) + '</button></td></tr>'
           );
@@ -662,9 +979,10 @@
     return (
       '<section class="container page-section">' +
       '<div class="order-row">' +
-      '<div><p class="page-kicker">' + esc(tr.adminOpsLabel) + '</p><h1 class="page-title">' + esc(tr.adminConsoleTitle) + '</h1></div>' +
+      '<div><span class="eyebrow-line">' + esc(tr.adminOpsLabel) + ' · ChandruAdmin</span><h1 class="page-title">' + esc(tr.adminConsoleTitle) + '</h1></div>' +
       '<div style="display:flex;gap:0.5rem;flex-wrap:wrap">' +
       '<button type="button" class="' + (state.kitchenOpen ? 'btn-soft' : 'btn-danger') + ' btn-sm" id="toggle-kitchen-btn">' + esc(state.kitchenOpen ? tr.kitchenOpen : tr.kitchenClosed) + '</button>' +
+      '<button type="button" class="' + (state.adminTab === 'overview' && state.showSalesGraph ? 'btn-primary' : 'btn-soft') + ' btn-sm" id="sales-graph-btn">' + esc(state.lang === 'ta' ? 'விற்பனை வரைபடம்' : 'Sales Graph') + '</button>' +
       '<button type="button" class="btn-outline btn-sm" id="admin-refresh-btn">' + esc(tr.refreshData) + '</button>' +
       '</div></div>' +
       '<div class="tabs-row">' +
@@ -672,6 +990,7 @@
         { id: 'overview', lbl: tr.adminTabOverview },
         { id: 'orders', lbl: tr.adminTabOrders },
         { id: 'menu', lbl: tr.adminTabMenu },
+        { id: 'categories', lbl: state.lang === 'ta' ? 'உணவு வகைகள்' : 'Categories' },
         { id: 'combos', lbl: tr.adminTabCombos },
         { id: 'customers', lbl: tr.adminTabCustomers },
       ].map(function (tb) {
@@ -704,16 +1023,16 @@
         '<button type="button" class="btn-primary" id="cart-track-btn">' + esc(tr.trackInProfile) + '</button>' +
         '<button type="button" class="btn-outline" id="cart-close-after-btn">' + esc(tr.backToMenu) + '</button>';
     } else if (!state.cart.length) {
-      body = '<div style="text-align:center;padding:3rem 1rem"><h3 style="margin-bottom:0.4rem">' + esc(tr.cartEmptyTitle) + '</h3><p style="font-size:0.84rem;color:#6D4C41">' + esc(tr.cartEmptyBody) + '</p></div>';
+      body = '<div style="text-align:center;padding:3rem 1rem"><h3 style="margin-bottom:0.4rem">' + esc(tr.cartEmptyTitle) + '</h3><p style="font-size:0.84rem;color:#66594f">' + esc(tr.cartEmptyBody) + '</p></div>';
     } else {
       body = state.cart.map(function (c) {
         var tx = I18N.getDishText(c.dish, state.lang);
         var opts = [c.spiceLevel ? I18N.getSpiceLabel(c.spiceLevel, state.lang) : ''].concat(c.addonLabels).filter(Boolean).join(', ');
         return (
-          '<div style="display:flex;justify-content:space-between;gap:0.6rem;padding-bottom:0.75rem;border-bottom:1px solid #EFE5D8">' +
+          '<div style="display:flex;justify-content:space-between;gap:0.6rem;padding-bottom:0.75rem;border-bottom:1px solid #e5ddd0">' +
           '<div style="min-width:0;flex:1"><strong style="font-size:0.86rem">' + esc(tx.name) + '</strong>' +
-          (opts ? '<div style="font-size:0.7rem;color:#6D4C41">' + esc(opts) + '</div>' : '') +
-          '<div class="font-mono" style="font-size:0.74rem;color:#6D4C41">₹' + (c.dish.price + c.addonTotal).toFixed(0) + ' ' + esc(tr.eachLabel) + '</div></div>' +
+          (opts ? '<div style="font-size:0.7rem;color:#66594f">' + esc(opts) + '</div>' : '') +
+          '<div class="font-mono" style="font-size:0.74rem;color:#66594f">₹' + (c.dish.price + c.addonTotal).toFixed(0) + ' ' + esc(tr.eachLabel) + '</div></div>' +
           '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.35rem">' +
           '<div class="qty-stepper"><button type="button" data-cart-dec="' + esc(c.key) + '">−</button><span>' + c.quantity + '</span><button type="button" data-cart-inc="' + esc(c.key) + '">+</button></div>' +
           '<button type="button" style="border:none;background:none;font-size:0.7rem;color:#7F1D1D;cursor:pointer;padding:0" data-cart-rm="' + esc(c.key) + '">' + esc(tr.remove) + '</button>' +
@@ -733,7 +1052,7 @@
       '<option value="upi"' + (state.paymentMethod === 'upi' ? ' selected' : '') + '>' + esc(tr.payUpi) + '</option>' +
       '</select>' +
       (state.paymentMethod === 'upi'
-        ? '<div class="notice-box" style="text-align:center"><p style="font-size:0.74rem;margin-bottom:0.35rem">' + esc(tr.upiScanNote) + '</p><p class="font-mono"><strong>' + esc(tr.upiIdLabel) + ':</strong> hotelchandru@upi</p></div>'
+        ? '<div class="notice-box" style="text-align:left"><p style="font-weight:600;margin-bottom:0.25rem">' + esc(state.orderType === 'takeaway' ? (state.lang === 'ta' ? 'நேரில் UPI மூலம் செலுத்துக' : 'Pay via UPI at Pickup Counter') : (state.lang === 'ta' ? 'டெலிவரியில் UPI மூலம் செலுத்துக' : 'Pay via UPI on Delivery')) + '</p><p style="font-size:0.76rem;line-height:1.45">' + esc(tr.upiScanNote) + '</p></div>'
         : '') +
       (state.user && state.orderType === 'delivery'
         ? '<label class="label">' + esc(tr.deliveryAddressLabel) + '</label>' +
@@ -775,7 +1094,7 @@
       '<div class="notice-box order-row">' +
       '<span data-countdown="' + esc(o.createdAt) + '" style="font-weight:600">' + (canMod ? esc(tr.timeLeftLabel) + ': ' + formatCountdown(rem) : esc(tr.orderPopupExpired)) + '</span>' +
       '<strong class="font-mono">₹' + Number(o.totalAmount).toFixed(0) + '</strong></div>' +
-      '<p style="font-size:0.86rem;color:#6D4C41;line-height:1.5">' + esc(canMod ? tr.orderPopupBody : tr.orderPopupExpired) + '</p>' +
+      '<p style="font-size:0.86rem;color:#66594f;line-height:1.5">' + esc(canMod ? tr.orderPopupBody : tr.orderPopupExpired) + '</p>' +
       (canMod
         ? '<div class="two-col">' +
           '<button type="button" class="btn-soft" id="popup-edit-btn">' + esc(tr.editOrderBtn) + '</button>' +
@@ -793,26 +1112,42 @@
 
     if (m.type === 'auth') {
       var tab = m.tab || 'login';
+      var draft = m.signupDraft || {};
       var formHtml = tab === 'owner-setup'
-        ? '<p style="font-size:0.84rem;color:#6D4C41">' + esc(tr.ownerSetupDesc) + '</p>' +
-          '<label class="label">' + esc(tr.createPinLabel) + '</label><input class="input font-mono" id="owner-pin-1" type="password" maxlength="4" />' +
-          '<label class="label">' + esc(tr.confirmPinLabel) + '</label><input class="input font-mono" id="owner-pin-2" type="password" maxlength="4" />' +
+        ? '<p style="font-size:0.84rem;color:#66594f">' + esc(tr.ownerSetupDesc) + '</p>' +
+          '<label class="label">' + esc(tr.createPinLabel) + '</label><input class="input" id="owner-pw-1" type="password" placeholder="Min 8 chars, A-z, 0-9, @" required />' +
+          '<label class="label">' + esc(tr.confirmPinLabel) + '</label><input class="input" id="owner-pw-2" type="password" placeholder="Re-enter password" required />' +
           '<button type="submit" class="btn-primary">' + esc(tr.savePinOpenAdmin) + '</button>'
         : tab === 'login'
         ? '<label class="label">' + esc(tr.mobileNumber) + '</label><input class="input font-mono" id="auth-mobile" maxlength="10" required />' +
-          '<label class="label">' + esc(tr.pinLabel) + '</label><input class="input font-mono" id="auth-pin" type="password" maxlength="4" required />' +
+          '<label class="label">' + esc(tr.pinLabel) + '</label><input class="input" id="auth-password" type="password" placeholder="Enter your password" required />' +
           '<button type="submit" class="btn-primary">' + esc(tr.loginBtn) + '</button>'
-        : '<label class="label">' + esc(tr.fullName) + '</label><input class="input" id="auth-name" required />' +
-          '<label class="label">' + esc(tr.mobileNumber) + '</label><input class="input font-mono" id="auth-mobile" maxlength="10" required />' +
-          '<label class="label">' + esc(tr.addressLabel) + '</label><input class="input" id="auth-address" required />' +
-          '<label class="label">' + esc(tr.pincodeLabel) + '</label><input class="input font-mono" id="auth-pincode" maxlength="6" placeholder="' + esc(tr.pincodePlaceholder) + '" required />' +
-          '<p style="font-size:0.7rem;color:#6D4C41">' + esc(tr.pincodeHint) + '</p>' +
-          '<label class="label">' + esc(tr.createPinLabel) + '</label><input class="input font-mono" id="auth-pin" type="password" maxlength="4" required />' +
-          '<button type="submit" class="btn-primary">' + esc(tr.createAccountBtn) + '</button>';
+        : m.otpStep
+        ? '<div class="card" style="padding:0.85rem;background:#f2ece1;border-color:#c8a870;margin-bottom:0.25rem">' +
+          '<strong style="font-size:0.84rem;word-break:break-all">Verify ' + esc(draft.email || '') + '</strong>' +
+          '<p style="font-size:0.75rem;color:#66594f;margin-top:0.25rem">' + esc(m.otpMessage || '') + '</p>' +
+          '</div>' +
+          '<label class="label">Enter 6-Digit Email OTP</label>' +
+          '<input class="input font-mono" id="auth-otp-code" maxlength="6" placeholder="••••••" style="text-align:center;font-size:1.15rem;letter-spacing:0.4em" required />' +
+          '<p style="font-size:0.7rem;color:#66594f">Expires in 5 minutes. Check your Spam/Promotions folder if needed.</p>' +
+          '<button type="submit" class="btn-primary">' + esc(tr.createAccountBtn) + '</button>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">' +
+          '<button type="button" class="btn-outline btn-sm" id="otp-back-btn">← Edit Details</button>' +
+          '<button type="button" class="btn-soft btn-sm" id="otp-resend-btn">Resend OTP</button></div>'
+        : '<label class="label">' + esc(tr.fullName) + '</label><input class="input" id="auth-name" value="' + esc(draft.name || '') + '" required />' +
+          '<label class="label">' + esc(tr.mobileNumber) + '</label><input class="input font-mono" id="auth-mobile" maxlength="10" value="' + esc(draft.mobile || '') + '" required />' +
+          '<label class="label">Email Address (for OTP)</label><input class="input" id="auth-email" type="email" value="' + esc(draft.email || '') + '" placeholder="you@example.com" required />' +
+          '<label class="label">' + esc(tr.addressLabel) + '</label><input class="input" id="auth-address" value="' + esc(draft.address || '') + '" required />' +
+          '<label class="label">' + esc(tr.pincodeLabel) + '</label><input class="input font-mono" id="auth-pincode" maxlength="6" value="' + esc(draft.pincode || '') + '" placeholder="' + esc(tr.pincodePlaceholder) + '" required />' +
+          '<p style="font-size:0.7rem;color:#66594f">' + esc(tr.pincodeHint) + '</p>' +
+          '<label class="label">' + esc(tr.createPinLabel) + '</label><input class="input" id="auth-password" type="password" placeholder="Min 8 chars, A-z, 0-9, @" required />' +
+          '<label class="label">' + esc(tr.confirmPinLabel) + '</label><input class="input" id="auth-confirm-password" type="password" placeholder="Re-enter strong password" required />' +
+          '<p style="font-size:0.7rem;color:#66594f">Must include uppercase, lowercase, a number, and a special symbol (@, #, $, !).</p>' +
+          '<button type="submit" class="btn-primary">Continue &amp; Send Email OTP</button>';
 
       root.innerHTML =
         '<div class="backdrop"><div class="modal-card">' +
-        '<div class="modal-header"><div><h2>' + esc(tab === 'owner-setup' ? tr.authOwnerSetupTitle : tab === 'signup' ? tr.authSignupTitle : tr.authWelcomeBack) + '</h2><p>' + esc(tr.brandFull + ' · Palayampatti') + '</p></div>' +
+        '<div class="modal-header"><div><h2>' + esc(tab === 'owner-setup' ? tr.authOwnerSetupTitle : tab === 'signup' ? (m.otpStep ? 'Email OTP Verification' : tr.authSignupTitle) : tr.authWelcomeBack) + '</h2><p>' + esc(tr.brandFull) + '</p></div>' +
         '<button type="button" class="modal-close" id="modal-close-btn">×</button></div>' +
         '<form class="modal-body" id="auth-form">' +
         (tab !== 'owner-setup'
@@ -838,7 +1173,7 @@
         '<label class="label">' + esc(tr.addonsLabel) + ' (' + esc(tr.optionalLabel) + ')</label>' +
         I18N.addons.map(function (a) {
           var checked = m.addons.indexOf(a.id) !== -1;
-          return '<label style="display:flex;justify-content:space-between;align-items:center;font-size:0.84rem;padding:0.4rem 0.6rem;border:1px solid #E3D5C6;border-radius:0.5rem;cursor:pointer">' +
+          return '<label style="display:flex;justify-content:space-between;align-items:center;font-size:0.84rem;padding:0.4rem 0.6rem;border:1px solid #e5ddd0;border-radius:0.5rem;cursor:pointer">' +
             '<span><input type="checkbox" data-addon="' + a.id + '"' + (checked ? ' checked' : '') + ' /> ' + esc(state.lang === 'ta' ? a.labelTa : a.label) + '</span>' +
             '<span class="font-mono">+₹' + a.price + '</span></label>';
         }).join('') +
@@ -851,10 +1186,10 @@
         '<div class="modal-body">' +
         (m.reviews.length
           ? m.reviews.map(function (r) {
-              return '<div style="padding-bottom:0.6rem;border-bottom:1px solid #EFE5D8"><div class="order-row"><strong>' + esc(r.userName) + '</strong><span style="color:#9A6324;font-weight:700">★ ' + r.rating + '/5</span></div>' +
-                (r.comment ? '<p style="font-size:0.82rem;color:#6D4C41;margin-top:0.2rem">' + esc(r.comment) + '</p>' : '') + '</div>';
+              return '<div style="padding-bottom:0.6rem;border-bottom:1px solid #e5ddd0"><div class="order-row"><strong>' + esc(r.userName) + '</strong><span style="color:#9a7439;font-weight:700">★ ' + r.rating + '/5</span></div>' +
+                (r.comment ? '<p style="font-size:0.82rem;color:#66594f;margin-top:0.2rem">' + esc(r.comment) + '</p>' : '') + '</div>';
             }).join('')
-          : '<p style="font-size:0.85rem;color:#6D4C41">' + esc(tr.noReviewsYet) + '</p>') +
+          : '<p style="font-size:0.85rem;color:#66594f">' + esc(tr.noReviewsYet) + '</p>') +
         '</div></div></div>';
     } else if (m.type === 'cancel-order') {
       var reasons = [tr.cancelReason1, tr.cancelReason2, tr.cancelReason3];
@@ -862,7 +1197,7 @@
         '<div class="backdrop"><div class="modal-card">' +
         '<div class="modal-header"><div><h2>' + esc(tr.cancelOrderTitle) + ' · #' + m.order.id + '</h2></div><button type="button" class="modal-close" id="modal-close-btn">×</button></div>' +
         '<div class="modal-body">' +
-        '<p style="font-size:0.84rem;color:#6D4C41">' + esc(tr.cancelReasonPrompt) + '</p>' +
+        '<p style="font-size:0.84rem;color:#66594f">' + esc(tr.cancelReasonPrompt) + '</p>' +
         reasons.map(function (r, idx) {
           return '<label style="display:flex;gap:0.5rem;align-items:center;font-size:0.84rem;cursor:pointer"><input type="radio" name="cancel-reason" value="' + esc(r) + '"' + (idx === 0 ? ' checked' : '') + ' /> ' + esc(r) + '</label>';
         }).join('') +
@@ -879,7 +1214,7 @@
         '<div class="modal-header"><div><h2>' + esc(tr.editOrderTitle) + ' · #' + m.order.id + '</h2></div><button type="button" class="modal-close" id="modal-close-btn">×</button></div>' +
         '<div class="modal-body">' +
         m.items.map(function (it, idx) {
-          return '<div class="order-row" style="border-bottom:1px solid #EFE5D8;padding-bottom:0.45rem">' +
+          return '<div class="order-row" style="border-bottom:1px solid #e5ddd0;padding-bottom:0.45rem">' +
             '<span style="font-size:0.84rem"><strong>' + esc(it.dishName) + '</strong> <small class="font-mono">₹' + Number(it.unitPrice).toFixed(0) + '</small></span>' +
             '<div style="display:flex;align-items:center;gap:0.4rem">' +
             '<div class="qty-stepper"><button type="button" data-eo-dec="' + idx + '">−</button><span>' + it.quantity + '</span><button type="button" data-eo-inc="' + idx + '">+</button></div>' +
@@ -914,7 +1249,7 @@
         '<label class="label">' + esc(tr.pincodeLabel) + '</label><input class="input font-mono" id="pe-pin" maxlength="6" value="' + esc(state.user.pincode) + '" required />' +
         '<div id="modal-err"></div><button type="submit" class="btn-primary">' + esc(tr.saveChanges) + '</button></form></div></div>';
     } else if (m.type === 'admin-dish') {
-      var ed = m.dish || { name: '', category: 'veg', menuSection: 'House Specials', price: '', description: '', isAvailable: true, isSpecial: false };
+      var ed = state.adminDishDraft || m.dish || { name: '', category: 'veg', menuSection: 'House Specials', price: '', description: '', isAvailable: true, isSpecial: false };
       var imgUrl = state.adminDishImageUrl;
       root.innerHTML =
         '<div class="backdrop"><div class="modal-card wide">' +
@@ -928,17 +1263,29 @@
         '<option value="snacks"' + (ed.category === 'snacks' ? ' selected' : '') + '>' + esc(tr.tabSnacks) + '</option>' +
         '</select></div>' +
         '<div><label class="label">' + esc(tr.colPrice) + ' (₹)</label><input class="input font-mono" id="ad-price" type="number" step="0.01" value="' + esc(ed.price) + '" required /></div></div>' +
-        '<label class="label">' + esc(tr.menuSectionLabel) + '</label><input class="input" id="ad-section" value="' + esc(ed.menuSection || 'House Specials') + '" />' +
+        '<label class="label">' + esc(tr.menuSectionLabel) + '</label><select class="select" id="ad-section">' +
+        (function () {
+          var names = [];
+          state.categories.forEach(function (c) { if (names.indexOf(c.name) === -1) names.push(c.name); });
+          state.adminDishes.forEach(function (d) { if (d.menuSection && names.indexOf(d.menuSection) === -1) names.push(d.menuSection); });
+          var cur = ed.menuSection || (names[0] || 'House Specials');
+          if (cur && names.indexOf(cur) === -1) names.push(cur);
+          return names.map(function (n) {
+            return '<option value="' + esc(n) + '"' + (cur === n ? ' selected' : '') + '>' + esc(n) + '</option>';
+          }).join('');
+        })() +
+        '</select>' +
         '<label class="label">' + esc(tr.dishDescLabel) + '</label><textarea class="textarea" id="ad-desc" rows="2" required>' + esc(ed.description) + '</textarea>' +
         '<label class="label">' + esc(tr.visualPresentation) + '</label>' +
         '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">' +
-        '<input type="file" id="ad-file-input" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />' +
-        '<button type="button" class="upload-btn" id="ad-upload-trigger">↑ ' + esc(tr.uploadPhotoBtn) + '</button>' +
+        '<input type="file" id="ad-file-input" accept="image/*,.jpg,.jpeg,.jfif,.png,.webp,.gif" class="hidden" />' +
+        '<button type="button" class="upload-btn" id="ad-upload-trigger"' + (state.adminUploadingImage ? ' disabled' : '') + '>↑ ' + esc(state.adminUploadingImage ? tr.uploadingPhotoBtn : tr.uploadPhotoBtn) + '</button>' +
         (imgUrl ? '<button type="button" class="btn-danger btn-sm" id="ad-remove-photo">' + esc(tr.removePhotoBtn) + '</button>' : '') +
         '</div>' +
-        '<p style="font-size:0.7rem;color:#6D4C41">' + esc(tr.uploadPhotoHint) + '</p>' +
+        '<p style="font-size:0.7rem;color:#66594f">' + esc(tr.uploadPhotoHint) + '</p>' +
+        (state.adminUploadStatus ? '<div class="' + (state.adminUploadStatus.indexOf('Error:') === 0 ? 'error-box' : 'notice-box') + '" style="font-size:0.74rem">' + esc(state.adminUploadStatus) + '</div>' : '') +
         (imgUrl
-          ? '<div style="display:flex;align-items:center;gap:0.75rem;padding:0.45rem;border:1px solid #E3D5C6;border-radius:0.5rem;background:#F7F2EA">' +
+          ? '<div style="display:flex;align-items:center;gap:0.75rem;padding:0.45rem;border:1px solid #e5ddd0;border-radius:0.5rem;background:#faf8f4">' +
             '<div class="thumb-preview"><img class="dish-visual" src="' + esc(safeImgSrc(imgUrl)) + '" alt="Preview" /></div>' +
             '<div style="min-width:0;font-size:0.72rem" class="truncate">' + esc(imgUrl.indexOf('/uploads/') === 0 ? tr.uploadedPhotoLabel : imgUrl) + '</div></div>'
           : '') +
@@ -949,7 +1296,7 @@
         '<div style="display:flex;flex-wrap:wrap;gap:1.25rem;font-size:0.84rem">' +
         '<label><input type="checkbox" id="ad-avail"' + (ed.isAvailable !== false ? ' checked' : '') + ' /> ' + esc(tr.availableForOrdering) + '</label>' +
         '<label><input type="checkbox" id="ad-special"' + (ed.isSpecial ? ' checked' : '') + ' /> ' + esc(tr.markAsSpecial) + '</label></div>' +
-        '<div id="modal-err"></div><button type="submit" class="btn-primary">' + esc(m.dish ? tr.saveChanges : tr.addDishToMenu) + '</button>' +
+        '<div id="modal-err"></div><button type="submit" class="btn-primary"' + (state.adminUploadingImage ? ' disabled' : '') + '>' + esc(m.dish ? tr.saveChanges : tr.addDishToMenu) + '</button>' +
         '</form></div></div>';
     } else if (m.type === 'admin-combo') {
       var ec = m.combo || { title: '', description: '', discountAmount: 0, items: [] };
@@ -974,7 +1321,7 @@
         '<div class="backdrop"><div class="modal-card">' +
         '<div class="modal-header"><div><h2>' + esc(tr.resetPinBtn) + '</h2><p>' + esc(m.customerName) + '</p></div><button type="button" class="modal-close" id="modal-close-btn">×</button></div>' +
         '<form class="modal-body" id="reset-pin-form">' +
-        '<label class="label">' + esc(tr.newPinPlaceholder) + '</label><input class="input font-mono" id="rp-new-pin" maxlength="4" required />' +
+        '<label class="label">' + esc(tr.newPinPlaceholder) + '</label><input class="input" id="rp-new-pw" type="password" placeholder="Min 8 chars, A-z, 0-9, @" required />' +
         '<div id="modal-err"></div><button type="submit" class="btn-primary">' + esc(tr.savePinBtn) + '</button></form></div></div>';
     }
   }
@@ -1004,12 +1351,15 @@
       api('/api/combos').catch(function () { return { combos: [] }; }),
       api('/api/store-status').catch(function () { return { isOpen: true }; }),
       api('/api/auth/me').catch(function () { return { user: null }; }),
+      api('/api/categories').catch(function () { return { categories: [] }; }),
     ]).then(function (results) {
       state.dishes = results[0].dishes || [];
       state.combos = results[1].combos || [];
       state.kitchenOpen = Boolean(results[2].isOpen);
       state.user = results[3].user || null;
+      state.categories = results[4].categories || [];
       render();
+      resetHeroAutoSlide();
     });
   }
 
@@ -1029,6 +1379,7 @@
       api('/api/dishes?includeUnavailable=1'),
       api('/api/combos?includeUnavailable=1'),
       api('/api/admin/customers'),
+      api('/api/categories').catch(function () { return { categories: [] }; }),
     ]).then(function (res) {
       var orders = res[1].orders || [];
       if (silent && state.adminKnownOrderCount > 0 && orders.length > state.adminKnownOrderCount) {
@@ -1041,6 +1392,7 @@
       state.adminDishes = res[2].dishes || [];
       state.adminCombos = res[3].combos || [];
       state.adminCustomers = res[4].customers || [];
+      state.categories = res[5].categories || state.categories;
       render();
     });
   }
@@ -1061,15 +1413,32 @@
     URL.revokeObjectURL(a.href);
   }
 
+  function captureAdminDishDraft() {
+    var nameEl = document.getElementById('ad-name');
+    if (!nameEl) return;
+    state.adminDishDraft = {
+      name: nameEl.value,
+      category: document.getElementById('ad-cat').value,
+      menuSection: document.getElementById('ad-section').value,
+      price: document.getElementById('ad-price').value,
+      description: document.getElementById('ad-desc').value,
+      isAvailable: document.getElementById('ad-avail').checked,
+      isSpecial: document.getElementById('ad-special').checked,
+    };
+  }
+
   function optimizeImageAndUpload(file) {
-    var allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
-    if (allowed.indexOf(file.type) === -1) return Promise.reject(new Error('Please select a JPG, PNG, WebP, or GIF image.'));
+    var allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'];
+    var extOk = /\.(jpe?g|jfif|png|webp|gif)$/i.test(file.name || '');
+    if (allowed.indexOf((file.type || '').toLowerCase()) === -1 && !extOk) {
+      return Promise.reject(new Error('Please select a JPG, PNG, WebP, or GIF image file.'));
+    }
     return new Promise(function (resolve, reject) {
       var reader = new FileReader();
       reader.onerror = function () { reject(new Error('Could not read selected file.')); };
       reader.onload = function () {
         var raw = reader.result;
-        if (file.type === 'image/gif') {
+        if (file.type === 'image/gif' || /\.gif$/i.test(file.name || '')) {
           if (file.size > 4 * 1024 * 1024) return reject(new Error('GIF must be 4 MB or smaller.'));
           return resolve(raw);
         }
@@ -1094,6 +1463,7 @@
   }
 
   function navigate(view) {
+    state.mobileMenuOpen = false;
     if (view === 'admin' && (!state.user || state.user.role !== 'owner')) {
       state.modal = { type: 'auth', tab: 'login' };
       render();
@@ -1114,6 +1484,29 @@
       return;
     }
 
+    if (el.id === 'mobile-menu-toggle') {
+      state.mobileMenuOpen = !state.mobileMenuOpen;
+      renderHeader();
+      return;
+    }
+    if (el.id === 'hero-prev-btn' || el.id === 'hero-prev-mob') {
+      state.heroSlide = (state.heroSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
+      updateHeroSlideDom();
+      resetHeroAutoSlide();
+      return;
+    }
+    if (el.id === 'hero-next-btn' || el.id === 'hero-next-mob') {
+      state.heroSlide = (state.heroSlide + 1) % HERO_SLIDES.length;
+      updateHeroSlideDom();
+      resetHeroAutoSlide();
+      return;
+    }
+    if (el.hasAttribute('data-hero-dot')) {
+      state.heroSlide = Number(el.getAttribute('data-hero-dot')) || 0;
+      updateHeroSlideDom();
+      resetHeroAutoSlide();
+      return;
+    }
     if (el.hasAttribute('data-nav')) { navigate(el.getAttribute('data-nav')); return; }
     if (el.hasAttribute('data-lang')) {
       state.lang = el.getAttribute('data-lang') === 'ta' ? 'ta' : 'en';
@@ -1122,12 +1515,13 @@
       render();
       return;
     }
-    if (el.id === 'auth-header-btn') {
+    if (el.id === 'auth-header-btn' || el.id === 'auth-mobile-btn') {
+      state.mobileMenuOpen = false;
       if (state.user) navigate('profile');
       else { state.modal = { type: 'auth', tab: 'login' }; render(); }
       return;
     }
-    if (el.id === 'cart-header-btn' || el.id === 'float-open-cart') { state.cartOpen = true; renderCartDrawer(); return; }
+    if (el.id === 'cart-header-btn' || el.id === 'float-open-cart') { state.mobileMenuOpen = false; state.cartOpen = true; renderHeader(); renderCartDrawer(); return; }
     if (el.id === 'cart-close-btn' || el.id === 'cart-close-after-btn') { state.cartOpen = false; state.lastConfirmedOrder = null; renderCartDrawer(); return; }
     if (el.id === 'cart-track-btn') { state.cartOpen = false; state.lastConfirmedOrder = null; navigate('profile'); return; }
     if (el.id === 'cart-login-btn') { state.cartOpen = false; state.modal = { type: 'auth', tab: 'login', returnToCart: true }; render(); return; }
@@ -1262,7 +1656,24 @@
       renderHeader(); renderCartDrawer(); return;
     }
     if (el.hasAttribute('data-otype')) { state.orderType = el.getAttribute('data-otype'); renderCartDrawer(); return; }
-    if (el.hasAttribute('data-auth-tab') && state.modal) { state.modal.tab = el.getAttribute('data-auth-tab'); renderModal(); return; }
+    if (el.hasAttribute('data-auth-tab') && state.modal) { state.modal.tab = el.getAttribute('data-auth-tab'); state.modal.otpStep = false; renderModal(); return; }
+    if (el.id === 'otp-back-btn' && state.modal) { state.modal.otpStep = false; renderModal(); return; }
+    if (el.id === 'otp-resend-btn' && state.modal && state.modal.signupDraft) {
+      el.disabled = true;
+      api('/api/auth/email-otp/request', {
+        method: 'POST',
+        body: JSON.stringify(state.modal.signupDraft),
+      }).then(function (res) {
+        state.modal.otpChallengeId = res.challengeId;
+        state.modal.otpMessage = res.message;
+        renderModal();
+        showToast('New verification code sent to ' + res.email);
+      }).catch(function (err) {
+        el.disabled = false;
+        setModalError(err.message);
+      });
+      return;
+    }
 
     if (el.id === 'place-order-btn') {
       var addrEl = document.getElementById('checkout-address');
@@ -1380,6 +1791,8 @@
 
     // Admin clicks
     if (el.hasAttribute('data-admin-tab')) { state.adminTab = el.getAttribute('data-admin-tab'); render(); return; }
+    if (el.id === 'sales-graph-btn') { state.adminTab = 'overview'; state.showSalesGraph = true; render(); return; }
+    if (el.hasAttribute('data-sales-range')) { state.salesRange = Number(el.getAttribute('data-sales-range')) || 7; render(); return; }
     if (el.hasAttribute('data-admin-ord-filter')) { state.adminOrderFilter = el.getAttribute('data-admin-ord-filter'); render(); return; }
     if (el.id === 'admin-refresh-btn') { loadAdminAll(false); return; }
     if (el.id === 'export-csv-btn') { exportSalesCsv(); return; }
@@ -1406,10 +1819,24 @@
         .then(function () { loadAdminAll(false); loadInitial(); });
       return;
     }
-    if (el.id === 'add-dish-btn') { state.adminDishImageUrl = ''; state.modal = { type: 'admin-dish', dish: null }; renderModal(); return; }
+    if (el.id === 'add-dish-btn') {
+      state.adminDishImageUrl = '';
+      state.adminDishDraft = null;
+      state.adminUploadStatus = '';
+      state.adminUploadingImage = false;
+      state.modal = { type: 'admin-dish', dish: null };
+      renderModal(); return;
+    }
     if (el.hasAttribute('data-edit-dish')) {
       var ed = state.adminDishes.find(function (d) { return d.id === Number(el.getAttribute('data-edit-dish')); });
-      if (ed) { state.adminDishImageUrl = ed.imageUrl || ''; state.modal = { type: 'admin-dish', dish: ed }; renderModal(); }
+      if (ed) {
+        state.adminDishImageUrl = ed.imageUrl || '';
+        state.adminDishDraft = null;
+        state.adminUploadStatus = '';
+        state.adminUploadingImage = false;
+        state.modal = { type: 'admin-dish', dish: ed };
+        renderModal();
+      }
       return;
     }
     if (el.hasAttribute('data-del-dish')) {
@@ -1417,7 +1844,12 @@
       return;
     }
     if (el.id === 'ad-upload-trigger') { var fi = document.getElementById('ad-file-input'); if (fi) fi.click(); return; }
-    if (el.id === 'ad-remove-photo') { state.adminDishImageUrl = ''; renderModal(); return; }
+    if (el.id === 'ad-remove-photo') {
+      captureAdminDishDraft();
+      state.adminDishImageUrl = '';
+      state.adminUploadStatus = '';
+      renderModal(); return;
+    }
     if (el.id === 'add-combo-btn') {
       var firstId = state.adminDishes[0] ? state.adminDishes[0].id : 0;
       state.modal = { type: 'admin-combo', combo: null, items: firstId ? [{ dishId: firstId, quantity: 1 }] : [] };
@@ -1448,6 +1880,22 @@
       state.modal = { type: 'reset-pin', customerId: Number(rp[0]), customerName: rp[1] };
       renderModal(); return;
     }
+    if (el.hasAttribute('data-del-category')) {
+      var cidDel = el.getAttribute('data-del-category');
+      state.categoryErr = '';
+      state.categoryNotice = '';
+      api('/api/admin/categories/' + cidDel, { method: 'DELETE' })
+        .then(function (d) {
+          state.categories = d.categories || [];
+          state.categoryNotice = state.lang === 'ta' ? 'வகை நீக்கப்பட்டது.' : 'Category removed.';
+          render();
+        })
+        .catch(function (err) {
+          state.categoryErr = err.message;
+          render();
+        });
+      return;
+    }
   });
 
   document.addEventListener('change', function (e) {
@@ -1473,15 +1921,30 @@
       return;
     }
     if (el.id === 'ad-preset' && el.value !== 'custom') {
+      captureAdminDishDraft();
       state.adminDishImageUrl = el.value;
+      state.adminUploadStatus = '';
       renderModal(); return;
     }
     if (el.id === 'ad-file-input' && el.files && el.files[0]) {
-      var trig = document.getElementById('ad-upload-trigger');
-      if (trig) { trig.disabled = true; trig.textContent = t().uploadingPhotoBtn; }
-      optimizeImageAndUpload(el.files[0])
-        .then(function (url) { state.adminDishImageUrl = url; renderModal(); })
-        .catch(function (err) { setModalError(err.message); if (trig) { trig.disabled = false; trig.textContent = '↑ ' + t().uploadPhotoBtn; } });
+      var chosenFile = el.files[0];
+      el.value = '';
+      captureAdminDishDraft();
+      state.adminUploadingImage = true;
+      state.adminUploadStatus = t().uploadingPhotoBtn;
+      renderModal();
+      optimizeImageAndUpload(chosenFile)
+        .then(function (url) {
+          state.adminUploadingImage = false;
+          state.adminDishImageUrl = url;
+          state.adminUploadStatus = state.lang === 'ta' ? 'படம் பதிவேற்றப்பட்டது. சேமிக்க கீழே உள்ள சேமி பொத்தானை அழுத்தவும்.' : 'Photo uploaded! Click Save Changes / Add Dish to save it.';
+          renderModal();
+        })
+        .catch(function (err) {
+          state.adminUploadingImage = false;
+          state.adminUploadStatus = 'Error: ' + err.message;
+          renderModal();
+        });
       return;
     }
     if (el.hasAttribute('data-ac-dish') && state.modal && state.modal.type === 'admin-combo') {
@@ -1507,6 +1970,8 @@
       if (ref2) { ref2.focus(); ref2.setSelectionRange(pos2, pos2); }
     } else if (e.target.id === 'ad-image-url') {
       state.adminDishImageUrl = e.target.value;
+    } else if (e.target.id === 'new-category-input') {
+      state.newCategoryName = e.target.value;
     }
   });
 
@@ -1518,30 +1983,35 @@
       if (m.tab === 'owner-setup') {
         api('/api/auth/claim-owner-pin', {
           method: 'POST',
-          body: JSON.stringify({ mobile: m.ownerMobile, pin: document.getElementById('owner-pin-1').value, confirmPin: document.getElementById('owner-pin-2').value }),
+          body: JSON.stringify({ mobile: m.ownerMobile, password: document.getElementById('owner-pw-1').value, confirmPassword: document.getElementById('owner-pw-2').value }),
         }).then(function (d) { state.user = d.user; state.modal = null; navigate('admin'); }).catch(function (err) { setModalError(err.message); });
       } else if (m.tab === 'login') {
         var mob = document.getElementById('auth-mobile').value;
-        api('/api/auth/login', { method: 'POST', body: JSON.stringify({ mobile: mob, pin: document.getElementById('auth-pin').value }) })
+        api('/api/auth/login', { method: 'POST', body: JSON.stringify({ mobile: mob, password: document.getElementById('auth-password').value }) })
           .then(function (d) {
             if (d.requiresOwnerSetup) { state.modal = { type: 'auth', tab: 'owner-setup', ownerMobile: d.mobile }; renderModal(); return; }
             state.user = d.user;
             var goCart = m.returnToCart;
             state.modal = null;
-            showToast(t().authWelcomeBack + ', ' + d.user.name);
+            showToast(t().authWelcomeBack + ', ' + (d.user.role === 'owner' ? 'ChandruAdmin' : d.user.name));
             if (goCart) { state.cartOpen = true; render(); }
             else if (d.user.role === 'owner') navigate('admin');
             else render();
           }).catch(function (err) { setModalError(err.message); });
-      } else {
+      } else if (m.otpStep) {
+        var draft = m.signupDraft || {};
         api('/api/auth/signup', {
           method: 'POST',
           body: JSON.stringify({
-            name: document.getElementById('auth-name').value,
-            mobile: document.getElementById('auth-mobile').value,
-            address: document.getElementById('auth-address').value,
-            pincode: document.getElementById('auth-pincode').value,
-            pin: document.getElementById('auth-pin').value,
+            name: draft.name,
+            mobile: draft.mobile,
+            email: draft.email,
+            address: draft.address,
+            pincode: draft.pincode,
+            password: draft.password,
+            confirmPassword: draft.confirmPassword,
+            otpChallengeId: m.otpChallengeId,
+            otpCode: document.getElementById('auth-otp-code').value,
           }),
         }).then(function (d) {
           state.user = d.user;
@@ -1550,6 +2020,26 @@
           showToast(t().authWelcomeBack + ', ' + d.user.name);
           if (goCart) state.cartOpen = true;
           render();
+        }).catch(function (err) { setModalError(err.message); });
+      } else {
+        var newDraft = {
+          name: document.getElementById('auth-name').value,
+          mobile: document.getElementById('auth-mobile').value,
+          email: document.getElementById('auth-email').value,
+          address: document.getElementById('auth-address').value,
+          pincode: document.getElementById('auth-pincode').value,
+          password: document.getElementById('auth-password').value,
+          confirmPassword: document.getElementById('auth-confirm-password').value,
+        };
+        api('/api/auth/email-otp/request', {
+          method: 'POST',
+          body: JSON.stringify(newDraft),
+        }).then(function (res) {
+          state.modal.signupDraft = newDraft;
+          state.modal.otpStep = true;
+          state.modal.otpChallengeId = res.challengeId;
+          state.modal.otpMessage = res.message;
+          renderModal();
         }).catch(function (err) { setModalError(err.message); });
       }
     } else if (id === 'profile-edit-form') {
@@ -1573,7 +2063,13 @@
       var req = state.modal.dish
         ? api('/api/admin/dishes/' + state.modal.dish.id, { method: 'PUT', body: JSON.stringify(payload) })
         : api('/api/admin/dishes', { method: 'POST', body: JSON.stringify(payload) });
-      req.then(function () { state.modal = null; loadAdminAll(false); loadInitial(); }).catch(function (err) { setModalError(err.message); });
+      req.then(function () {
+        state.modal = null;
+        state.adminDishDraft = null;
+        state.adminUploadStatus = '';
+        loadAdminAll(false);
+        loadInitial();
+      }).catch(function (err) { setModalError(err.message); });
     } else if (id === 'admin-combo-form') {
       e.preventDefault();
       var cPayload = {
@@ -1591,8 +2087,25 @@
       e.preventDefault();
       api('/api/admin/customers/' + state.modal.customerId + '/reset-pin', {
         method: 'POST',
-        body: JSON.stringify({ newPin: document.getElementById('rp-new-pin').value }),
+        body: JSON.stringify({ newPassword: document.getElementById('rp-new-pw').value }),
       }).then(function () { showToast(t().pinResetDone + ' ' + state.modal.customerName); state.modal = null; renderModal(); }).catch(function (err) { setModalError(err.message); });
+    } else if (id === 'add-category-form') {
+      e.preventDefault();
+      var catInput = document.getElementById('new-category-input');
+      var catName = catInput ? catInput.value.trim() : '';
+      state.categoryErr = '';
+      state.categoryNotice = '';
+      api('/api/admin/categories', { method: 'POST', body: JSON.stringify({ name: catName }) })
+        .then(function (d) {
+          state.categories = d.categories || [];
+          state.newCategoryName = '';
+          state.categoryNotice = state.lang === 'ta' ? ('"' + catName + '" வகை சேர்க்கப்பட்டது.') : ('Added category "' + catName + '".');
+          render();
+        })
+        .catch(function (err) {
+          state.categoryErr = err.message;
+          render();
+        });
     }
   });
 
