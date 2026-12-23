@@ -1,5 +1,8 @@
 import os
 from pathlib import Path
+
+import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 from django.core.management.utils import get_random_secret_key
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,16 +30,29 @@ def _load_dotenv(env_path: Path) -> None:
 _load_dotenv(BASE_DIR / '.env')
 _load_dotenv(BASE_DIR.parent / '.env')
 
-DATA_DIR = Path(os.environ.get('CHANDRU_DATA_DIR', '').strip() or BASE_DIR).resolve()
-DATA_DIR.mkdir(parents=True, exist_ok=True)
+# True when running on Render or Vercel
+ON_HOST = bool(os.environ.get('RENDER') or os.environ.get('VERCEL'))
 
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or get_random_secret_key()
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() == 'true'
-ALLOWED_HOSTS = (
-    ['localhost', '127.0.0.1', '*']
-    if DEBUG
-    else [h.strip() for h in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h.strip()]
-)
+DATA_DIR = Path(os.environ.get('CHANDRU_DATA_DIR', '').strip() or BASE_DIR).resolve()
+
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False' if ON_HOST else 'True').lower() == 'true'
+
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    if ON_HOST:
+        raise ImproperlyConfigured('Set the DJANGO_SECRET_KEY environment variable.')
+    SECRET_KEY = get_random_secret_key()
+
+if DEBUG and not ON_HOST:
+    ALLOWED_HOSTS = ['*']
+else:
+    ALLOWED_HOSTS = [
+        h.strip()
+        for h in os.environ.get(
+            'ALLOWED_HOSTS', '.onrender.com,.vercel.app,localhost,127.0.0.1'
+        ).split(',')
+        if h.strip()
+    ]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -50,6 +66,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',     # needed (E410)
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -79,10 +96,11 @@ TEMPLATES = [
 WSGI_APPLICATION = 'chandru_hotel.wsgi.application'
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': DATA_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default=f"sqlite:///{(DATA_DIR / 'db.sqlite3').as_posix()}",
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
 }
 
 LANGUAGE_CODE = 'en-us'
@@ -91,9 +109,13 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/uploads/'
 MEDIA_ROOT = DATA_DIR / 'uploads'
-MEDIA_ROOT.mkdir(parents=True, exist_ok=True)
+try:
+    MEDIA_ROOT.mkdir(parents=True, exist_ok=True)
+except OSError:
+    pass  # read-only filesystem, e.g. on Vercel
 
 DATA_UPLOAD_MAX_MEMORY_SIZE = 7 * 1024 * 1024
 SESSION_COOKIE_HTTPONLY = True
@@ -102,3 +124,8 @@ CSRF_COOKIE_SAMESITE = 'Lax'
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = 'same-origin'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+if ON_HOST:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
