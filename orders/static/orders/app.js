@@ -1462,19 +1462,54 @@
     }).then(function (d) { return d.url; });
   }
 
-  function navigate(view) {
+  var VALID_VIEWS = { welcome: 1, menu: 1, combos: 1, specials: 1, profile: 1, admin: 1 };
+
+  function navigate(view, fromHistory) {
+    if (!VALID_VIEWS[view]) view = 'welcome';
     state.mobileMenuOpen = false;
+    state.cartOpen = false;
     if (view === 'admin' && (!state.user || state.user.role !== 'owner')) {
       state.modal = { type: 'auth', tab: 'login' };
       render();
       return;
     }
+    var changed = state.view !== view;
     state.view = view;
+    if (!fromHistory && changed) {
+      window.history.pushState({ view: view }, '', '#' + view);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     render();
     if (view === 'profile' && state.user) loadMyOrders();
     if (view === 'admin' && state.user && state.user.role === 'owner') loadAdminAll(false);
   }
+
+  window.addEventListener('popstate', function (e) {
+    var target = (e.state && e.state.view) || window.location.hash.replace('#', '') || 'welcome';
+    if (!VALID_VIEWS[target]) target = 'welcome';
+    if (state.modal) {
+      state.modal = null;
+      renderModal();
+      window.history.pushState({ view: state.view }, '', '#' + state.view);
+      return;
+    }
+    if (state.cartOpen) {
+      state.cartOpen = false;
+      state.lastConfirmedOrder = null;
+      renderCartDrawer();
+      window.history.pushState({ view: state.view }, '', '#' + state.view);
+      return;
+    }
+    if (state.mobileMenuOpen) {
+      state.mobileMenuOpen = false;
+      renderHeader();
+      window.history.pushState({ view: state.view }, '', '#' + state.view);
+      return;
+    }
+    navigate(target, true);
+  });
+
+  window.history.replaceState({ view: state.view }, '', '#' + state.view);
 
   // Event Delegation
   document.addEventListener('click', function (e) {
