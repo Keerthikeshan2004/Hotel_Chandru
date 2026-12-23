@@ -943,8 +943,8 @@ img { max-width: 100%; }
 }
 
 /* Inner Page Sections (Menu / Combos / Specials / Profile / Admin) */
-.page-section { padding: 2.5rem 0 4.5rem; }
-@media (min-width: 1024px) { .page-section { padding: 3.25rem 0 5rem; } }
+.page-section { padding-top: 2.25rem; padding-bottom: 5.5rem; }
+@media (min-width: 1024px) { .page-section { padding-top: 3.25rem; padding-bottom: 5.5rem; } }
 
 .page-title {
   font-size: clamp(2.1rem, 4.2vw, 3rem);
@@ -1596,8 +1596,9 @@ tr:last-child td { border-bottom: none; }
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   right: max(1.25rem, env(safe-area-inset-right));
   z-index: 45;
-  height: 3.25rem;
-  padding: 0 0.9rem;
+  height: 3rem;
+  width: 3rem;
+  padding: 0;
   gap: 0.5rem;
   border-radius: 9999px;
   background: var(--obsidian);
@@ -1621,7 +1622,7 @@ tr:last-child td { border-bottom: none; }
   letter-spacing: 0.03em;
 }
 @media (min-width: 640px) {
-  .floating-wa-btn { padding: 0 1.05rem; }
+  .floating-wa-btn { height: 3.25rem; width: auto; padding: 0 1.05rem; }
   .floating-wa-label { display: inline; }
 }
 
@@ -1642,4 +1643,17 @@ tr:last-child td { border-bottom: none; }
   font-size: 0.8rem;
   font-weight: 500;
   box-shadow: 0 10px 26px rgba(21, 17, 15, 0.34);
+}
+
+/* Mobile side gutters: keep page content off the screen edges */
+@media (max-width: 639px) {
+  #view-root :is(.page-section, .showcase-band, .offerings-band, .highlights-band) {
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+  /* Avoid a double gap when a .container sits inside one of these sections */
+  #view-root :is(.page-section, .showcase-band, .offerings-band, .highlights-band) .container {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
